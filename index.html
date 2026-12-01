@@ -77,6 +77,21 @@
   .badge.age{color:#C4685A;border:1.25px solid #F5D7CA}
   .badge.ci{color:#5F5C9E;border:1.25px solid #DBD6F1}
   .badge[hidden]{display:none}
+
+  /* ── 그날의 아기 일정 (언어청능센터·돌봄선생님) ── */
+  .sched{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:9px}
+  .sched[hidden]{display:none}
+  .sch{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:12px;font-weight:800;letter-spacing:-.3px;line-height:1.2;
+    padding:5px 10px 5px 8px;border-radius:999px;background:#fff;
+    border:1.25px solid #EFE1D4;color:#6B5B52;white-space:nowrap;
+  }
+  .sch .sci{font-size:11.5px;line-height:1}
+  .sch b{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+  .sch.lang{border-color:#DFDAF3;background:#FBFAFE;color:#565390}
+  .sch.care{border-color:#DCEBE0;background:#F8FCF9;color:#4F7A62}
+  .sch.todayp .sci{filter:saturate(1.15)}
   .tip{background:rgba(255,255,255,.78);border:1px solid #F2E3D6;border-radius:12.5px;padding:9.5px 10.5px 10.5px}
   .tip-h{display:flex;align-items:center;gap:5.5px;margin-bottom:4px}
   .tip-h .ti{font-size:12.5px;line-height:1}
@@ -382,6 +397,7 @@
       <span class="badge age" id="ageBadge">👶🏻 계산 중…</span>
       <span class="badge ci" id="ciBadge">🦻🏻 계산 중…</span>
     </div>
+    <div class="sched" id="sched" aria-label="그날의 일정" hidden></div>
     <div class="tip">
       <div class="tip-h"><span class="ti">💬</span><b id="tipTitle"></b></div>
       <p id="tipBody"></p>
@@ -828,6 +844,67 @@
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
   function dayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 
+  /* ───── 그날의 아기 일정 (언어청능센터·돌봄선생님) ───── */
+  // 언어청능센터: 매주 수·금 10:00
+  // 돌봄선생님: 2026년 12월 확정 일정 (윤지영 선생님 평일 09:00~13:00,
+  //             배상훈 선생님 화·목 18:00~22:00, 주말·공휴일 10:00~18:00)
+  var YOON_SKIP = { '2026-12-18': 1, '2026-12-25': 1, '2026-12-31': 1 };
+  var BAE_EVENING = ['2026-12-01','2026-12-03','2026-12-08','2026-12-10','2026-12-15','2026-12-17','2026-12-22','2026-12-29'];
+  var BAE_DAY = ['2026-12-06','2026-12-12','2026-12-13','2026-12-20','2026-12-25','2026-12-27'];
+  var CARE = null;   // key -> [{ cls, icon, time, name }]
+
+  function addCare(map, key, time, name){
+    if (!map[key]) map[key] = [];
+    map[key].push({ cls: 'care', icon: '🤝', time: time, name: name });
+  }
+
+  // 2026년 12월 돌보미 일정표를 한 번만 만들어 둔다.
+  function buildCare(){
+    var map = {}, d, dt, wd, k;
+    for (d = 1; d <= 31; d++) {
+      dt = new Date(2026, 11, d);
+      if (dt.getMonth() !== 11) break;
+      wd = dt.getDay();
+      k = dayKey(dt);
+      if (wd >= 1 && wd <= 5 && !YOON_SKIP[k]) addCare(map, k, '09:00~13:00', '윤지영 선생님');
+    }
+    BAE_EVENING.forEach(function(k2){ addCare(map, k2, '18:00~22:00', '배상훈 선생님'); });
+    BAE_DAY.forEach(function(k2){ addCare(map, k2, '10:00~18:00', '배상훈 선생님'); });
+    return map;
+  }
+
+  function careFor(key){
+    if (!CARE) CARE = buildCare();
+    return CARE[key] || [];
+  }
+
+  // '09:00~13:00' → 540 (정렬용 시작 분)
+  function startMin(t){
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(t));
+    return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 9999;
+  }
+
+  // 그 날짜의 일정 목록 (언어청능센터 + 돌봄선생님), 시작 시각 순
+  function schedulesFor(key){
+    var out = [], wd = isoToDate(key).getDay();
+    if (wd === 3 || wd === 5) out.push({ cls: 'lang', icon: '🗣️', time: '10:00', name: '언어청능센터' });
+    careFor(key).forEach(function(it){ out.push(it); });
+    out.sort(function(a, b){ return startMin(a.time) - startMin(b.time); });
+    return out;
+  }
+
+  function scheduleHtml(list){
+    var html = [];
+    list.forEach(function(it){
+      html.push('<span class="sch ' + it.cls + '">' +
+        '<span class="sci" aria-hidden="true">' + it.icon + '</span>' +
+        '<b>' + esc(it.time) + '</b>' +
+        '<span>' + esc(it.name) + '</span>' +
+      '</span>');
+    });
+    return html.join('');
+  }
+
   // 특정 날짜(baseDate) 기준 개월수·생후 일수. baseDate를 생략하면 오늘 기준.
   function ageAsOf(iso, baseDate){
     var b = isoToDate(iso), n = startOfDay(baseDate || new Date());
@@ -883,6 +960,22 @@
       if (base.getFullYear() !== new Date().getFullYear()) label = base.getFullYear() + '년 ' + label;
       dEl.textContent = label;
       dEl.className = 'bd' + (isToday ? '' : ' past');
+    }
+
+    // 그날의 일정 (없는 날은 줄을 숨긴다)
+    var sEl = $b('sched');
+    if (sEl) {
+      var schedList = schedulesFor(key);
+      if (schedList.length) {
+        sEl.innerHTML = scheduleHtml(schedList);
+        sEl.hidden = false;
+        var svc = schedList.map(function(it){ return it.time + ' ' + it.name; }).join(', ');
+        sEl.setAttribute('aria-label', '그날의 일정: ' + svc);
+      } else {
+        sEl.innerHTML = '';
+        sEl.hidden = true;
+        sEl.setAttribute('aria-label', '그날의 일정 없음');
+      }
     }
 
     var pv = $b('bPrev'), nx = $b('bNext'), td = $b('bToday');
