@@ -142,7 +142,7 @@
     font-size:11px;font-weight:800;color:#9C8B82;line-height:1;
     align-self:flex-start;padding:1px 0 1px 1px;min-width:16px;height:15px;
   }
-  .dnum .mstart{font-style:normal;font-size:8px;font-weight:800;color:#C9B7AC;letter-spacing:-.2px}
+  .mstart{position:absolute;right:3px;top:4px;font-style:normal;font-size:7.5px;font-weight:800;color:#CBB9AE;letter-spacing:-.2px;line-height:1}
   .day.sun .dnum{color:#D98A8A}
   .day.sat .dnum{color:#8FA2C8}
   .day.today{border-color:var(--accent);background:#FFF7F2;box-shadow:inset 0 0 0 1px rgba(229,140,116,.35)}
@@ -150,7 +150,7 @@
     color:#fff;background:var(--accent);border-radius:999px;
     justify-content:center;padding:0 5px 1px;min-width:16px;height:16px;font-size:10px;
   }
-  .day.today .dnum .mstart{color:#FFEDE6}
+  #grid2w .day:nth-child(n+8){margin-top:5px}
 
   .m{display:flex;align-items:flex-start;gap:2px;border-radius:5px;padding:2px;font-size:clamp(8px,2.3vw,11px);line-height:1.18;font-weight:700;letter-spacing:-.25px;overflow:hidden}
   .m i{flex:0 0 auto;width:3px;height:3px;border-radius:50%;margin-top:3px}
@@ -707,9 +707,8 @@
     if (rec.dinner) label += ', 저녁 ' + rec.dinner;
 
     return '<button type="button" class="' + cls + '" data-date="' + k + '" aria-label="' + esc(label) + '">' +
-      '<span class="dnum">' + d +
-        ((d === 1 && opts && opts.monthTag) ? '<em class="mstart">' + (dt.getMonth() + 1) + '월</em>' : '') +
-      '</span>' +
+      ((d === 1 && opts && opts.monthTag) ? '<em class="mstart">' + (dt.getMonth() + 1) + '월</em>' : '') +
+      '<span class="dnum">' + d + '</span>' +
       mealHtml('lunch', rec.lunch) +
       mealHtml('dinner', rec.dinner) +
       '</button>';
