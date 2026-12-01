@@ -44,15 +44,31 @@
   .title{font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.15;margin:0}
   .title .sub{display:block;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:3px}
 
-  /* ── 오늘의 아기 브리핑 ── */
+  /* ── 오늘의 브리핑 ── */
   .brief{
     margin:0 2px 9px;padding:10px 11px 11px;border-radius:16px;
     background:linear-gradient(160deg,#FFF8F1,#FDF2EA 62%,#F7EFF9);
     border:1px solid #F5E3D4;box-shadow:0 3px 12px rgba(180,150,130,.10);
   }
-  .brief-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 1px 7px}
-  .brief-h b{font-size:11.5px;font-weight:800;color:#A26A5A;letter-spacing:-.2px}
-  .brief-h .bd{font-size:10px;font-weight:700;color:#BBA99F;white-space:nowrap}
+  .brief-h{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 1px 7px}
+  .brief-h b{font-size:11.5px;font-weight:800;color:#A26A5A;letter-spacing:-.2px;white-space:nowrap}
+  .bdate{display:flex;align-items:center;gap:3px;flex:0 0 auto;min-width:0}
+  .bdate .bd{font-size:10px;font-weight:700;color:#BBA99F;white-space:nowrap}
+  .bdate .bd.past{color:#C4685A}
+  .bnav{
+    flex:0 0 auto;width:20px;height:20px;border:1px solid #F3E2D6;background:#fff;border-radius:7px;
+    color:#B58F7C;font-family:inherit;font-size:12px;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding:0 0 1px;cursor:pointer;
+  }
+  .bnav:active{background:#FBEFE7}
+  .bnav[disabled]{opacity:.3;pointer-events:none}
+  .btoday{
+    flex:0 0 auto;border:0;background:#FDECE5;color:#C4685A;font-family:inherit;
+    font-weight:800;font-size:9.5px;padding:0 7px;height:20px;border-radius:7px;
+    cursor:pointer;white-space:nowrap;letter-spacing:-.2px;
+  }
+  .btoday[hidden]{display:none}
+  .btoday:active{background:#F9DCD2}
   .badges{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:8px}
   .badge{
     font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 9px;line-height:1.2;
@@ -353,12 +369,17 @@
 
   <section class="brief" id="brief">
     <div class="brief-h">
-      <b>오늘의 아기 브리핑</b>
-      <span class="bd" id="briefDate"></span>
+      <b>오늘의 브리핑</b>
+      <div class="bdate">
+        <button type="button" class="bnav" id="bPrev" aria-label="전날 브리핑 보기">‹</button>
+        <span class="bd" id="briefDate"></span>
+        <button type="button" class="bnav" id="bNext" aria-label="다음날 브리핑 보기">›</button>
+        <button type="button" class="btoday" id="bToday" hidden>오늘</button>
+      </div>
     </div>
     <div class="badges">
-      <span class="badge age" id="ageBadge">👶 계산 중…</span>
-      <span class="badge ci" id="ciBadge">🦻 계산 중…</span>
+      <span class="badge age" id="ageBadge">👶🏻 계산 중…</span>
+      <span class="badge ci" id="ciBadge">🦻🏻 계산 중…</span>
     </div>
     <div class="tip">
       <div class="tip-h"><span class="ti">💬</span><b id="tipTitle"></b></div>
@@ -771,9 +792,10 @@
     renderMonth();
   }
 
-  /* ───── 오늘의 아기 브리핑 ───── */
+  /* ───── 오늘의 브리핑 (과거 날짜 넘겨보기) ───── */
   var BABY_BIRTH = '2025-03-28';
   var CI_DATE = '2025-10-20';
+  var briefKey = null;        // 지금 브리핑 카드가 보여 주는 날짜 (YYYY-MM-DD)
   var TIPS = [
     { t: '한 단어를 두세 마디로', b: '아이가 "물"이라고 하면 "시원한 물 마시자~"처럼 살을 붙여 다시 들려주세요.' },
     { t: '의성어로 듣기 놀이', b: '"부릉부릉", "칙칙폭폭"을 크기와 높이를 바꿔 들려주세요. 말소리 차이를 익히는 데 좋아요.' },
@@ -802,11 +824,12 @@
     return new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
   }
   function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-  function daysSince(iso){
-    return Math.round((startOfDay(new Date()) - isoToDate(iso)) / 86400000);
-  }
-  function ageParts(iso){
-    var b = isoToDate(iso), n = new Date();
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function dayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+  // 특정 날짜(baseDate) 기준 개월수·생후 일수. baseDate를 생략하면 오늘 기준.
+  function ageAsOf(iso, baseDate){
+    var b = isoToDate(iso), n = startOfDay(baseDate || new Date());
     var months = (n.getFullYear() - b.getFullYear()) * 12 + (n.getMonth() - b.getMonth());
     var days = n.getDate() - b.getDate();
     if (days < 0) {
@@ -814,71 +837,134 @@
       var prevMonthEnd = new Date(n.getFullYear(), n.getMonth(), 0);
       days += prevMonthEnd.getDate();
     }
-    return { months: months, days: days, total: daysSince(iso) + 1 };
+    return { months: months, days: days, total: Math.round((n - b) / 86400000) + 1 };
   }
 
-  function renderBrief(){
-    var now = new Date();
-    var baby = ageParts(BABY_BIRTH);
-    var ci = ageParts(CI_DATE);
+  // 그 날짜의 팁: daily-tip.json 누적 기록이 있으면 그걸, 없으면 TIPS 배열을 날짜 순서로 돌린다.
+  function tipFor(key){
+    var rec = DAILY_TIP_DAYS && DAILY_TIP_DAYS[key];
+    if (rec && rec.title) return { t: rec.title, b: rec.body };
+    var dt = isoToDate(key);
+    var doy = Math.round((startOfDay(dt) - new Date(dt.getFullYear(), 0, 1)) / 86400000);
+    var tip = TIPS[((doy % TIPS.length) + TIPS.length) % TIPS.length] || { t: '', b: '' };
+    return { t: tip.t, b: tip.b };
+  }
+
+  // dk를 넘기지 않으면 지금 보고 있던 날짜를 다시 그린다.
+  function renderBrief(dk){
+    var today = dayKey(new Date());
+    var key = dk || briefKey || today;
+    if (key > today) key = today;          // 오늘 이후는 볼 수 없다
+    if (key < BABY_BIRTH) key = BABY_BIRTH; // 태어나기 전은 볼 수 없다
+    briefKey = key;
+
+    var base = isoToDate(key);
+    var isToday = (key === today);
+    var baby = ageAsOf(BABY_BIRTH, base);
 
     var ageEl = $b('ageBadge'), ciEl = $b('ciBadge');
-    if (ageEl) ageEl.textContent = '👶 ' + baby.months + '개월 ' + baby.days + '일 · 생후 ' + baby.total + '일째';
-    if (ciEl) ciEl.textContent = '🦻 인공와우 ' + ci.months + '개월 ' + ci.days + '일 · ' + ci.total + '일째';
+    if (ageEl) ageEl.textContent = '👶🏻 ' + baby.months + '개월 ' + baby.days + '일 · 생후 ' + baby.total + '일째';
+
+    // 수술일(2025-10-20) 전 날짜면 '소리들은지' 배지는 숨긴다
+    if (ciEl) {
+      if (key >= CI_DATE) {
+        var ci = ageAsOf(CI_DATE, base);
+        ciEl.hidden = false;
+        ciEl.textContent = '🦻🏻 소리들은지 ' + ci.months + '개월 ' + ci.days + '일 · ' + ci.total + '일째';
+      } else {
+        ciEl.hidden = true;
+      }
+    }
 
     var dEl = $b('briefDate');
-    if (dEl) dEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + WD[now.getDay()];
+    if (dEl) {
+      var label = (base.getMonth() + 1) + '월 ' + base.getDate() + '일 ' + WD[base.getDay()];
+      if (base.getFullYear() !== new Date().getFullYear()) label = base.getFullYear() + '년 ' + label;
+      dEl.textContent = label;
+      dEl.className = 'bd' + (isToday ? '' : ' past');
+    }
 
-    var doy = Math.round((startOfDay(now) - new Date(now.getFullYear(), 0, 1)) / 86400000);
-    var tip = TIPS[((doy % TIPS.length) + TIPS.length) % TIPS.length];
+    var pv = $b('bPrev'), nx = $b('bNext'), td = $b('bToday');
+    if (pv) pv.disabled = (key <= BABY_BIRTH);
+    if (nx) nx.disabled = (key >= today);
+    if (td) td.hidden = isToday;
+
+    var tip = tipFor(key);
     var tEl = $b('tipTitle'), bEl = $b('tipBody');
     if (tEl) tEl.textContent = tip.t;
     if (bEl) bEl.textContent = tip.b;
-
-    loadDailyTip();
   }
 
-  /* ───── 오늘의 팁 (아침 브리핑과 연동, daily-tip.json) ───── */
-  var DAILY_TIP = null;       // { date: 'YYYY-MM-DD', title: '...', body: '...' }
-  var DAILY_TIP_DAY = null;   // 어느 날짜 기준으로 이미 불러왔는지
+  function shiftBrief(delta){
+    var today = dayKey(new Date());
+    var dt = isoToDate(briefKey || today);
+    dt.setDate(dt.getDate() + delta);
+    var k = dayKey(dt);
+    if (k > today) k = today;
+    if (k < BABY_BIRTH) k = BABY_BIRTH;
+    if (k !== briefKey) renderBrief(k);
+  }
 
-  function pad2(n){ return (n < 10 ? '0' : '') + n; }
-  function dayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function bindBrief(){
+    var pv = $b('bPrev'), nx = $b('bNext'), td = $b('bToday');
+    if (pv) pv.addEventListener('click', function(){ shiftBrief(-1); });
+    if (nx) nx.addEventListener('click', function(){ shiftBrief(1); });
+    if (td) td.addEventListener('click', function(){ renderBrief(dayKey(new Date())); });
+  }
+
+  /* ───── 날짜별 팁 (아침 브리핑과 연동, daily-tip.json) ───── */
+  // 형식: { "days": { "YYYY-MM-DD": { "title": "...", "body": "..." }, ... } }
+  // 최상위 date/title/body는 옛 형식 하위호환용으로 같이 읽는다.
+  var DAILY_TIP_DAYS = null;   // { 'YYYY-MM-DD': { title, body } }
+  var DAILY_TIP_DAY = null;    // 어느 날짜에 이미 불러왔는지
+
   function plainTip(s){ return String(s == null ? '' : s).replace(/\*\*/g, ''); }
 
-  function showDailyTip(){
-    var today = dayKey(new Date());
-    if (!DAILY_TIP || DAILY_TIP.date !== today || !DAILY_TIP.title) return false;
-    var tEl = $b('tipTitle'), bEl = $b('tipBody');
-    if (tEl) tEl.textContent = plainTip(DAILY_TIP.title);
-    if (bEl) bEl.textContent = plainTip(DAILY_TIP.body);
-    return true;
+  function normalizeDailyTip(data){
+    var days = {};
+    if (data && typeof data === 'object') {
+      if (data.days && typeof data.days === 'object') {
+        Object.keys(data.days).forEach(function(k){
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+          var r = data.days[k];
+          if (!r || typeof r !== 'object') return;
+          var title = plainTip(r.title), body = plainTip(r.body);
+          if (!title) return;
+          days[k] = { title: title, body: body };
+        });
+      }
+      var legacy = String(data.date || '');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(legacy) && data.title && !days[legacy]) {
+        days[legacy] = { title: plainTip(data.title), body: plainTip(data.body) };
+      }
+    }
+    return days;
   }
 
-  // 오늘 날짜의 팁이 daily-tip.json에 있으면 배너를 그 내용으로 바꾸고,
-  // 날짜가 다르거나 불러오지 못하면(오프라인·로컬 파일) 위 TIPS 폴백을 그대로 둔다.
-  function loadDailyTip(){
+  // 팁을 불러오면 지금 보고 있는 날짜에 바로 반영하고,
+  // 못 불러오면(오프라인·로컬 파일) TIPS 배열 폴백을 그대로 둔다.
+  function loadDailyTip(force){
     var today = dayKey(new Date());
-    if (DAILY_TIP && DAILY_TIP.date === today) { showDailyTip(); return; }
-    if (DAILY_TIP_DAY === today) return;   // 오늘은 이미 시도함
+    if (!force && DAILY_TIP_DAY === today) return;   // 오늘은 이미 시도함
     DAILY_TIP_DAY = today;
     if (typeof fetch !== 'function') return;
     fetch('./daily-tip.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(res){ return res.ok ? res.json() : null; })
       .then(function(data){
         if (!data || typeof data !== 'object') return;
-        DAILY_TIP = { date: String(data.date || ''), title: data.title || '', body: data.body || '' };
-        showDailyTip();
+        DAILY_TIP_DAYS = normalizeDailyTip(data);
+        renderBrief(briefKey);
       })
       .catch(function(){ /* 폴백 유지 */ });
   }
 
-  // 자정이 지나면 날짜·개월수·팁이 저절로 바뀌게
+  // 자정이 지나면 날짜·개월수·팁이 저절로 바뀌게 (오늘로 돌아온다)
   function scheduleMidnight(){
     var now = new Date();
     var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 30);
     setTimeout(function(){
-      renderBrief();
+      renderBrief(dayKey(new Date()));
+      loadDailyTip(true);
       render();
       scheduleMidnight();
     }, Math.max(2000, next - now));
@@ -1354,6 +1440,8 @@
   load();
   render();
   renderBrief();
+  bindBrief();
+  loadDailyTip();
   scheduleMidnight();
   loadStock();
   renderStock();
