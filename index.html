@@ -834,6 +834,43 @@
     var tEl = $b('tipTitle'), bEl = $b('tipBody');
     if (tEl) tEl.textContent = tip.t;
     if (bEl) bEl.textContent = tip.b;
+
+    loadDailyTip();
+  }
+
+  /* ───── 오늘의 팁 (아침 브리핑과 연동, daily-tip.json) ───── */
+  var DAILY_TIP = null;       // { date: 'YYYY-MM-DD', title: '...', body: '...' }
+  var DAILY_TIP_DAY = null;   // 어느 날짜 기준으로 이미 불러왔는지
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function dayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function plainTip(s){ return String(s == null ? '' : s).replace(/\*\*/g, ''); }
+
+  function showDailyTip(){
+    var today = dayKey(new Date());
+    if (!DAILY_TIP || DAILY_TIP.date !== today || !DAILY_TIP.title) return false;
+    var tEl = $b('tipTitle'), bEl = $b('tipBody');
+    if (tEl) tEl.textContent = plainTip(DAILY_TIP.title);
+    if (bEl) bEl.textContent = plainTip(DAILY_TIP.body);
+    return true;
+  }
+
+  // 오늘 날짜의 팁이 daily-tip.json에 있으면 배너를 그 내용으로 바꾸고,
+  // 날짜가 다르거나 불러오지 못하면(오프라인·로컬 파일) 위 TIPS 폴백을 그대로 둔다.
+  function loadDailyTip(){
+    var today = dayKey(new Date());
+    if (DAILY_TIP && DAILY_TIP.date === today) { showDailyTip(); return; }
+    if (DAILY_TIP_DAY === today) return;   // 오늘은 이미 시도함
+    DAILY_TIP_DAY = today;
+    if (typeof fetch !== 'function') return;
+    fetch('./daily-tip.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(data){
+        if (!data || typeof data !== 'object') return;
+        DAILY_TIP = { date: String(data.date || ''), title: data.title || '', body: data.body || '' };
+        showDailyTip();
+      })
+      .catch(function(){ /* 폴백 유지 */ });
   }
 
   // 자정이 지나면 날짜·개월수·팁이 저절로 바뀌게
