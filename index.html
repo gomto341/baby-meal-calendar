@@ -43,6 +43,28 @@
   .title{font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.15}
   .title .sub{display:block;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:3px}
 
+  /* ── 오늘의 아기 브리핑 ── */
+  .brief{
+    margin:0 2px 10px;padding:10px 11px 11px;border-radius:16px;
+    background:linear-gradient(160deg,#FFF8F1,#FDF2EA 62%,#F7EFF9);
+    border:1px solid #F5E3D4;box-shadow:0 3px 12px rgba(180,150,130,.10);
+  }
+  .brief-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 1px 7px}
+  .brief-h b{font-size:11.5px;font-weight:800;color:#A26A5A;letter-spacing:-.2px}
+  .brief-h .bd{font-size:10px;font-weight:700;color:#BBA99F;white-space:nowrap}
+  .badges{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:8px}
+  .badge{
+    font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 9px;line-height:1.2;
+    letter-spacing:-.2px;background:#fff;
+  }
+  .badge.age{color:#C4685A;border:1px solid #F6DBCF}
+  .badge.ci{color:#5F5C9E;border:1px solid #DDD8F2}
+  .tip{background:rgba(255,255,255,.75);border:1px solid #F3E5D9;border-radius:12px;padding:8px 9px 9px}
+  .tip-h{display:flex;align-items:center;gap:5px;margin-bottom:3px}
+  .tip-h .ti{font-size:11px;line-height:1}
+  .tip-h b{font-size:11px;font-weight:800;color:#6B5B52;letter-spacing:-.2px}
+  .tip p{margin:0;font-size:10.5px;line-height:1.5;font-weight:600;color:#8A7568;word-break:keep-all}
+
   .monthbar{
     display:flex;align-items:center;gap:5px;
     background:var(--card);border:1px solid var(--line);border-radius:15px;
@@ -110,6 +132,63 @@
   .m.lunch i{background:#D98A34}
   .m.dinner{background:var(--dinner-bg);color:#4B4888}
   .m.dinner i{background:#6F6CB0}
+
+  /* ── 재고 현황 (냉장고) ── */
+  .stock{margin-top:13px;padding:0 2px}
+  .stock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 7px}
+  .stock-head b{font-size:12.5px;font-weight:800;color:#7A6A62;letter-spacing:-.2px}
+  .stock-head .ssum{font-size:10.5px;font-weight:700;color:#B5A69E;white-space:nowrap}
+
+  .fridge{
+    position:relative;border:2px solid #E8D8CA;border-radius:20px;
+    background:linear-gradient(180deg,#FFFDFB,#FAF3EB);
+    box-shadow:0 3px 12px rgba(180,150,130,.10),inset 0 1px 0 #fff;
+    padding:8px 9px 9px;
+  }
+  .comp{position:relative;border-radius:13px;padding:6px 13px 7px 7px}
+  .comp.freezer{background:linear-gradient(180deg,#F3F8FD,#FAFCFE);border:1px solid #E3EDF6}
+  .comp.chill{background:linear-gradient(180deg,#F5FBF6,#FCFFFD);border:1px solid #E4F0E8}
+  .comp-handle{
+    position:absolute;right:3px;top:50%;transform:translateY(-50%);
+    width:3.5px;height:26px;border-radius:3px;
+    background:linear-gradient(180deg,#EFE2D6,#DBC8BA);
+    box-shadow:0 1px 2px rgba(150,120,100,.16);
+  }
+  .divider{height:2px;margin:6px 1px;border-radius:2px;background:repeating-linear-gradient(90deg,#EFE2D6 0 6px,transparent 6px 11px)}
+
+  .comp-head{display:flex;align-items:center;gap:5px;padding:1px 2px 6px;font-size:11px}
+  .comp-head .ci{font-size:12px;line-height:1}
+  .comp-head b{font-weight:800;color:#6B5B52;letter-spacing:-.2px}
+  .comp-head .cnt{
+    margin-left:auto;font-size:10px;font-weight:800;color:#AE9587;
+    background:#F7EFE7;border-radius:999px;padding:2px 7px;line-height:1.2;
+  }
+
+  .grp{margin-bottom:6px}
+  .grp:last-child{margin-bottom:0}
+  .grp-h{font-size:9.5px;font-weight:800;color:#BCACA2;letter-spacing:.3px;padding:0 3px 3px}
+  .grp-empty{font-size:10.5px;font-weight:700;color:#C6B8B0;padding:2px 3px}
+
+  .sitem{display:flex;align-items:center;gap:5px;padding:3px 3px;border-radius:8px;transition:opacity .15s}
+  .sitem + .sitem{border-top:1px dashed #EFE6DC}
+  .sitem.zero{opacity:.4}
+  .sitem .sname{
+    flex:1 1 auto;min-width:0;font-size:11px;font-weight:700;color:#584A42;letter-spacing:-.2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .sitem .sdate{
+    flex:0 0 auto;font-size:9px;font-weight:800;color:#B3A399;
+    background:#F8F1EA;border-radius:5px;padding:1.5px 4px;line-height:1.15;
+  }
+  .sitem .sqty{flex:0 0 auto;display:flex;align-items:center;gap:3px}
+  .sitem .sqty button{
+    width:21px;height:21px;border:1px solid #EADCD0;background:#fff;border-radius:6px;
+    color:#8A7568;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding:0 0 1px;cursor:pointer;
+  }
+  .sitem .sqty button:active{background:#F6EFE8;transform:scale(.94)}
+  .sitem .sqty .n{min-width:13px;text-align:center;font-size:11px;font-weight:800;color:#584A42}
+  .stock-note{font-size:9.5px;font-weight:600;color:#C2B2A8;padding:6px 5px 0;line-height:1.35}
 
   /* ── footer ── */
   .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 6px 0;font-size:10.5px;color:#B5A69E;font-weight:600}
@@ -235,6 +314,21 @@
     <div class="title">아기 식단 달력<span class="sub">점심은 덮밥·카레, 저녁은 국으로 기록해요</span></div>
   </div>
 
+  <section class="brief" id="brief">
+    <div class="brief-h">
+      <b>오늘의 아기 브리핑</b>
+      <span class="bd" id="briefDate"></span>
+    </div>
+    <div class="badges">
+      <span class="badge age" id="ageBadge">👶 계산 중…</span>
+      <span class="badge ci" id="ciBadge">🦻 계산 중…</span>
+    </div>
+    <div class="tip">
+      <div class="tip-h"><span class="ti">💬</span><b id="tipTitle"></b></div>
+      <p id="tipBody"></p>
+    </div>
+  </section>
+
   <div class="monthbar">
     <button type="button" class="nav" id="prevMonth" aria-label="이전 달">‹</button>
     <div class="mlabel" id="monthLabel" aria-live="polite">2026년 12월</div>
@@ -257,6 +351,27 @@
   </div>
 
   <div class="grid" id="grid"></div>
+
+  <section class="stock" id="stock">
+    <div class="stock-head">
+      <b>🧺 재고 현황</b>
+      <span class="ssum" id="stockSum"></span>
+    </div>
+    <div class="fridge">
+      <div class="comp freezer">
+        <span class="comp-handle" aria-hidden="true"></span>
+        <div class="comp-head"><span class="ci">❄️</span><b>냉동실</b><span class="cnt" id="freezerCnt">0개</span></div>
+        <div class="comp-body" id="freezerBody"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="comp chill">
+        <span class="comp-handle" aria-hidden="true"></span>
+        <div class="comp-head"><span class="ci">🧊</span><b>냉장실</b><span class="cnt" id="chillCnt">0개</span></div>
+        <div class="comp-body" id="chillBody"></div>
+      </div>
+    </div>
+    <div class="stock-note">− + 로 남은 개수를 맞춰 두면 이 기기 브라우저에 자동 저장돼요. 0개가 되면 흐리게 보여요.</div>
+  </section>
 
   <div class="foot">
     <span>이 기기 브라우저에 자동 저장</span>
@@ -519,6 +634,217 @@
       return key.indexOf(prefix) === 0;
     }).length;
     summary.textContent = count ? '이번 달 ' + count + '일' : '기록 없음';
+  }
+
+  /* ───── 오늘의 아기 브리핑 ───── */
+  var BABY_BIRTH = '2025-03-28';
+  var CI_DATE = '2025-10-20';
+  var TIPS = [
+    { t: '한 단어를 두세 마디로', b: '아이가 "물"이라고 하면 "시원한 물 마시자~"처럼 살을 붙여 다시 들려주세요.' },
+    { t: '의성어로 듣기 놀이', b: '"부릉부릉", "칙칙폭폭"을 크기와 높이를 바꿔 들려주세요. 말소리 차이를 익히는 데 좋아요.' },
+    { t: '얼굴 보고 말하기', b: '눈높이에서 입 모양을 보여 주며 말하면 소리와 입 모양을 함께 배워요.' },
+    { t: '부르고 기다리기', b: '이름을 부른 뒤 2~3초는 조용히 기다려 아이가 반응할 틈을 주세요.' },
+    { t: '두 가지 중 고르기', b: '"사과? 바나나?" 하고 물어 아이가 이름을 듣고 고르게 해 보세요.' },
+    { t: '같은 책 세 번 다르게', b: '오늘은 소리 흉내로, 내일은 사물 이름으로, 모레는 "어디 있지?" 찾기 놀이로 읽어 주세요.' },
+    { t: '먹기 전 감각 말 붙이기', b: '"후후 불어 볼까? 뜨거워~"처럼 밥·국 앞에서 의성어와 감각 말을 붙여 주세요.' },
+    { t: '비슷한 말 짝지어 듣기', b: '"물-불", "코-토"처럼 끝소리가 비슷한 말을 짝지어 들려주면 듣기 변별에 좋아요.' },
+    { t: '배경음 잠시 끄기', b: 'TV·음악을 끄고 조용한 방에서 말해 주세요. 인공와우는 소음 속 듣기가 특히 어려워요.' },
+    { t: '노래로 문장 익히기', b: '짧은 동요를 손동작과 함께 하루 두 번만 불러 주세요.' },
+    { t: '손짓을 말로 바꿔주기', b: '아이가 "더" 손짓을 하면 "더 주세요~"라고 말로 들려주세요.' },
+    { t: '서랍 열 때 이름 붙이기', b: '옷장·서랍을 열 때마다 "양말!", "수건!" 하고 이름을 붙여 주세요.' },
+    { t: '씻으며 몸 이름 놀이', b: '"코-입-귀"를 짚으며 노래처럼 불러 주세요.' },
+    { t: '산책하며 소리 찾기', b: '"새가 지저귀네", "자동차 부릉" 하며 소리가 어디서 나는지 알려 주세요.' },
+    { t: '인공와우 하루 점검', b: '코일·배터리·이어훅을 하루 한 번 확인하고, 아이가 소리에 반응하는지 살펴보세요.' },
+    { t: '두 단어 문장 받아주기', b: '"엄마 물"이라고 하면 "응, 엄마 물 줄까?"처럼 한 걸음만 키워 주세요.' },
+    { t: '소리 장난감 주고받기', b: '소리 나는 장난감을 번갈아 눌러 "차례" 개념을 함께 익혀 보세요.' },
+    { t: '잠자리에서 오늘 되짚기', b: '"오늘 놀이터 갔지~" 하고 오늘 있었던 일을 짧게 말로 들려주세요.' }
+  ];
+
+  var $b = function(id){ return document.getElementById(id); };
+
+  function isoToDate(s){
+    var p = String(s).split('-');
+    return new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+  }
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function daysSince(iso){
+    return Math.round((startOfDay(new Date()) - isoToDate(iso)) / 86400000);
+  }
+  function ageParts(iso){
+    var b = isoToDate(iso), n = new Date();
+    var months = (n.getFullYear() - b.getFullYear()) * 12 + (n.getMonth() - b.getMonth());
+    var days = n.getDate() - b.getDate();
+    if (days < 0) {
+      months -= 1;
+      var prevMonthEnd = new Date(n.getFullYear(), n.getMonth(), 0);
+      days += prevMonthEnd.getDate();
+    }
+    return { months: months, days: days, total: daysSince(iso) + 1 };
+  }
+
+  function renderBrief(){
+    var now = new Date();
+    var baby = ageParts(BABY_BIRTH);
+    var ci = ageParts(CI_DATE);
+
+    var ageEl = $b('ageBadge'), ciEl = $b('ciBadge');
+    if (ageEl) ageEl.textContent = '👶 ' + baby.months + '개월 ' + baby.days + '일 · 생후 ' + baby.total + '일째';
+    if (ciEl) ciEl.textContent = '🦻 인공와우 ' + ci.months + '개월 ' + ci.days + '일 · ' + ci.total + '일째';
+
+    var dEl = $b('briefDate');
+    if (dEl) dEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + WD[now.getDay()];
+
+    var doy = Math.round((startOfDay(now) - new Date(now.getFullYear(), 0, 1)) / 86400000);
+    var tip = TIPS[((doy % TIPS.length) + TIPS.length) % TIPS.length];
+    var tEl = $b('tipTitle'), bEl = $b('tipBody');
+    if (tEl) tEl.textContent = tip.t;
+    if (bEl) bEl.textContent = tip.b;
+  }
+
+  // 자정이 지나면 날짜·개월수·팁이 저절로 바뀌게
+  function scheduleMidnight(){
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 30);
+    setTimeout(function(){
+      renderBrief();
+      render();
+      scheduleMidnight();
+    }, Math.max(2000, next - now));
+  }
+
+  /* ───── 재고 현황 (냉장고) ───── */
+  var STOCK_KEY = 'babyMealCalendar.stock.v1';
+
+  var STOCK_SEED = [
+    { loc: 'freezer', kind: 'lunch',  menu: '한우 시금치 카레',      made: '2026-11-07', qty: 1 },
+    { loc: 'freezer', kind: 'lunch',  menu: '한우 오트밀 덮밥',      made: '2026-11-10', qty: 1 },
+    { loc: 'freezer', kind: 'lunch',  menu: '닭고기 버섯 덮밥',      made: '2026-11-17', qty: 1 },
+    { loc: 'freezer', kind: 'lunch',  menu: '한우 숙주 덮밥',        made: '2026-11-26', qty: 1 },
+    { loc: 'freezer', kind: 'lunch',  menu: '새우 버섯 덮밥',        made: '2026-11-28', qty: 5 },
+    { loc: 'freezer', kind: 'lunch',  menu: '소고기 마파두부 덮밥',  made: '2026-12-01', qty: 4 },
+    { loc: 'freezer', kind: 'dinner', menu: '맑은 육개장',           made: '2026-11-02', qty: 1 },
+    { loc: 'freezer', kind: 'dinner', menu: '바지락 두부국',         made: '2026-11-10', qty: 1 },
+    { loc: 'freezer', kind: 'dinner', menu: '황태채 콩나물국',       made: '2026-11-17', qty: 1 },
+    { loc: 'freezer', kind: 'dinner', menu: '소고기 미역국',         made: '2026-11-21', qty: 2 },
+    { loc: 'freezer', kind: 'dinner', menu: '한우 얼갈이 버섯국',    made: '2026-11-26', qty: 2 },
+    { loc: 'freezer', kind: 'dinner', menu: '소고기 무국',           made: '2026-11-28', qty: 5 },
+    { loc: 'freezer', kind: 'dinner', menu: '소고기 버섯 된장국',    made: '2026-12-01', qty: 3 },
+    { loc: 'chill',   kind: 'lunch',  menu: '소고기 마파두부 덮밥',  made: '2026-12-01', qty: 2 },
+    { loc: 'chill',   kind: 'dinner', menu: '소고기 버섯 된장국',    made: '2026-12-01', qty: 2 }
+  ];
+
+  var stock = [];
+
+  function stockKey(it){ return it.loc + '|' + it.menu + '|' + it.made; }
+
+  function loadStock(){
+    var raw = null;
+    try { raw = localStorage.getItem(STOCK_KEY); } catch(e) { raw = null; }
+    if (raw) {
+      try {
+        var p = JSON.parse(raw);
+        var items = (p && p.items) ? p.items : (Array.isArray(p) ? p : null);
+        if (Array.isArray(items) && items.length) {
+          var clean = [];
+          items.forEach(function(it){
+            if (!it || !it.menu || !it.made) return;
+            clean.push({
+              loc: it.loc === 'chill' ? 'chill' : 'freezer',
+              kind: it.kind === 'dinner' ? 'dinner' : 'lunch',
+              menu: String(it.menu).slice(0, 40),
+              made: String(it.made).slice(0, 10),
+              qty: Math.max(0, Math.min(999, parseInt(it.qty, 10) || 0))
+            });
+          });
+          if (clean.length) { stock = clean; return; }
+        }
+      } catch(e) {}
+    }
+    stock = STOCK_SEED.map(function(it){
+      return { loc: it.loc, kind: it.kind, menu: it.menu, made: it.made, qty: it.qty };
+    });
+    saveStock();
+  }
+
+  function saveStock(){
+    try {
+      localStorage.setItem(STOCK_KEY, JSON.stringify({ v: 1, items: stock }));
+      return true;
+    } catch(e) {
+      markStorageFail();
+      return false;
+    }
+  }
+
+  function fmtMade(iso){
+    var p = String(iso).split('-');
+    if (p.length < 3) return iso;
+    return parseInt(p[1], 10) + '/' + parseInt(p[2], 10);
+  }
+
+  function stockTotal(loc){
+    var t = 0;
+    stock.forEach(function(it){ if (it.loc === loc) t += it.qty; });
+    return t;
+  }
+
+  function stockGroupHtml(loc){
+    var out = '';
+    ['lunch', 'dinner'].forEach(function(kind){
+      var items = stock.filter(function(it){ return it.loc === loc && it.kind === kind; });
+      if (!items.length) return;
+      out += '<div class="grp"><div class="grp-h">' + (kind === 'dinner' ? '국' : '덮밥·카레') + '</div>';
+      items.forEach(function(it){
+        var key = stockKey(it);
+        out += '<div class="sitem' + (it.qty <= 0 ? ' zero' : '') + '" data-key="' + esc(key) + '">' +
+          '<span class="sname">' + esc(it.menu) + '</span>' +
+          '<span class="sdate">' + esc(fmtMade(it.made)) + '</span>' +
+          '<span class="sqty">' +
+            '<button type="button" data-act="minus" aria-label="' + esc(it.menu) + ' 하나 줄이기">−</button>' +
+            '<span class="n">' + it.qty + '</span>' +
+            '<button type="button" data-act="plus" aria-label="' + esc(it.menu) + ' 하나 늘리기">+</button>' +
+          '</span>' +
+        '</div>';
+      });
+      out += '</div>';
+    });
+    return out || '<div class="grp-empty">아직 없어요</div>';
+  }
+
+  function renderStock(){
+    var fb = $b('freezerBody'), cb = $b('chillBody');
+    if (!fb || !cb) return;
+    fb.innerHTML = stockGroupHtml('freezer');
+    cb.innerHTML = stockGroupHtml('chill');
+    var ft = stockTotal('freezer'), ct = stockTotal('chill');
+    var fEl = $b('freezerCnt'), cEl = $b('chillCnt'), sEl = $b('stockSum');
+    if (fEl) fEl.textContent = ft + '개';
+    if (cEl) cEl.textContent = ct + '개';
+    if (sEl) sEl.textContent = '냉동 ' + ft + ' · 냉장 ' + ct;
+  }
+
+  function adjustStock(key, delta){
+    for (var i = 0; i < stock.length; i++) {
+      if (stockKey(stock[i]) !== key) continue;
+      stock[i].qty = Math.max(0, Math.min(999, stock[i].qty + delta));
+      saveStock();
+      renderStock();
+      return;
+    }
+  }
+
+  function bindStock(){
+    ['freezerBody', 'chillBody'].forEach(function(id){
+      var el = $b(id);
+      if (!el) return;
+      el.addEventListener('click', function(e){
+        var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+        if (!btn) return;
+        var row = btn.closest('.sitem');
+        if (!row) return;
+        adjustStock(row.getAttribute('data-key'), btn.getAttribute('data-act') === 'plus' ? 1 : -1);
+      });
+    });
   }
 
   /* ───── sheet ───── */
@@ -826,6 +1152,11 @@
   if (!storageOK) markStorageFail();
   load();
   render();
+  renderBrief();
+  scheduleMidnight();
+  loadStock();
+  renderStock();
+  bindStock();
 })();
 </script>
 </body>
