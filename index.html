@@ -185,6 +185,7 @@
   .quick{margin-top:11px}
   .qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
   .qhead b{font-size:11.5px;font-weight:800;color:#7A6A62;letter-spacing:-.2px}
+  .qhead b .qhint{font-size:10.5px;font-weight:700;color:#B0A199;margin-left:4px}
   .seg{display:flex;background:#F6EFE8;border-radius:999px;padding:2px;flex:0 0 auto}
   .seg button{
     border:0;background:transparent;font-family:inherit;font-size:10.5px;font-weight:800;
@@ -231,7 +232,7 @@
 <body>
 <div class="app">
   <div class="head">
-    <div class="title">아기 식단 달력<span class="sub">점심 · 저녁 메뉴를 탭해서 기록해요</span></div>
+    <div class="title">아기 식단 달력<span class="sub">점심은 덮밥·카레, 저녁은 국으로 기록해요</span></div>
   </div>
 
   <div class="monthbar">
@@ -282,22 +283,22 @@
 
   <div class="sheet-body">
     <div class="field lunch">
-      <div class="flabel"><b>☀️ 점심</b><button type="button" class="clr" data-clear="lunch">지우기</button></div>
-      <input type="text" id="inLunch" placeholder="예: 소고기 마파두부 덮밥 · 소고기 버섯 된장국"
+      <div class="flabel"><b>☀️ 점심 (덮밥·카레)</b><button type="button" class="clr" data-clear="lunch">지우기</button></div>
+      <input type="text" id="inLunch" placeholder="예: 소고기 마파두부 덮밥"
              autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
     </div>
     <div class="field dinner">
-      <div class="flabel"><b>🌙 저녁</b><button type="button" class="clr" data-clear="dinner">지우기</button></div>
-      <input type="text" id="inDinner" placeholder="예: 한우 시금치 카레 · 맑은 육개장"
+      <div class="flabel"><b>🌙 저녁 (국)</b><button type="button" class="clr" data-clear="dinner">지우기</button></div>
+      <input type="text" id="inDinner" placeholder="예: 소고기 버섯 된장국"
              autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
     </div>
 
     <div class="quick">
       <div class="qhead">
-        <b>빠른 선택</b>
+        <b>빠른 선택 <span class="qhint" id="chipHint">(덮밥·카레 6종)</span></b>
         <div class="seg" id="seg">
-          <button type="button" data-kind="lunch" class="on">점심에</button>
-          <button type="button" data-kind="dinner">저녁에</button>
+          <button type="button" data-kind="lunch" class="on">☀️ 점심</button>
+          <button type="button" data-kind="dinner">🌙 저녁</button>
         </div>
       </div>
       <div class="chips" id="chips"></div>
@@ -320,14 +321,19 @@
   'use strict';
 
   var STORAGE_KEY = 'babyMealCalendar.v1';
-  var SAMPLE = '소고기 마파두부 덮밥 · 소고기 버섯 된장국';
-  var MENUS = [
+  var MIGRATE_KEY = 'babyMealCalendar.migrated.v2';
+  var SEED_LUNCH = '소고기 마파두부 덮밥';
+  var SEED_DINNER = '소고기 버섯 된장국';
+  var OLD_SAMPLE = '소고기 마파두부 덮밥 · 소고기 버섯 된장국';
+  var LUNCH_MENUS = [
     '한우 시금치 카레',
     '한우 오트밀 덮밥',
     '닭고기 버섯 덮밥',
     '한우 숙주 덮밥',
     '새우 버섯 덮밥',
-    '소고기 마파두부 덮밥',
+    '소고기 마파두부 덮밥'
+  ];
+  var DINNER_MENUS = [
     '맑은 육개장',
     '바지락 두부국',
     '황태채 콩나물국',
@@ -342,7 +348,7 @@
   var grid = $('grid'), monthLabel = $('monthLabel'), summary = $('summary');
   var overlay = $('overlay'), sheet = $('sheet'), toastEl = $('toast');
   var inLunch = $('inLunch'), inDinner = $('inDinner');
-  var chipsEl = $('chips'), segEl = $('seg'), delDay = $('delDay');
+  var chipsEl = $('chips'), segEl = $('seg'), delDay = $('delDay'), chipHint = $('chipHint');
   var sTitleMain = $('sTitleMain'), sWeekday = $('sWeekday'), sSub = $('sSub');
 
   var data = {};
@@ -394,6 +400,7 @@
     try { raw = localStorage.getItem(STORAGE_KEY); } catch(e) { raw = null; }
 
     if (raw) {
+      var parsedOK = false;
       try {
         var p = JSON.parse(raw);
         if (p && typeof p === 'object') {
@@ -401,17 +408,43 @@
         }
         if (!data || typeof data !== 'object') data = {};
         sanitize();
+        parsedOK = true;
       } catch(e) {
         data = {};
+      }
+      if (parsedOK) {
+        migrateOldSeed();
+        save();
       }
       return;
     }
 
-    // first visit only: seed example data
+    // first visit only: seed example data (점심=덮밥, 저녁=국)
     data = {};
-    data['2026-12-02'] = { lunch: SAMPLE, dinner: SAMPLE };
-    data['2026-12-03'] = { lunch: SAMPLE, dinner: SAMPLE };
+    data['2026-12-02'] = { lunch: SEED_LUNCH, dinner: SEED_DINNER };
+    data['2026-12-03'] = { lunch: SEED_LUNCH, dinner: SEED_DINNER };
     save();
+  }
+
+  // 이전 기본 시드("덮밥 · 국" 한 덩어리)를 한 번만 점심=덮밥, 저녁=국으로 나눠 정리한다.
+  // 시드 문구와 똑같은 칸만 바꾸므로 직접 고친 다른 날짜는 건드리지 않는다.
+  function migrateOldSeed(){
+    var done = null;
+    try { done = localStorage.getItem(MIGRATE_KEY); } catch(e) { done = null; }
+    if (done) return false;
+    var changed = false;
+    Object.keys(data).forEach(function(k){
+      var rec = data[k];
+      if (!rec) return;
+      var lunchSeed = rec.lunch === OLD_SAMPLE;
+      var dinnerSeed = rec.dinner === OLD_SAMPLE;
+      if (!lunchSeed && !dinnerSeed) return;
+      if (lunchSeed) rec.lunch = SEED_LUNCH;
+      if (dinnerSeed) rec.dinner = SEED_DINNER;
+      changed = true;
+    });
+    try { localStorage.setItem(MIGRATE_KEY, '1'); } catch(e) {}
+    return changed;
   }
 
   var storageOK = true;
@@ -489,15 +522,25 @@
   }
 
   /* ───── sheet ───── */
+  function menusFor(kind){
+    return kind === 'dinner' ? DINNER_MENUS : LUNCH_MENUS;
+  }
+
+  // 점심은 덮밥·카레, 저녁은 국 목록만 보여 준다.
   function buildChips(){
+    var list = menusFor(state.kind);
     var html = [];
-    MENUS.forEach(function(menu){
+    list.forEach(function(menu){
       html.push('<button type="button" class="chip" data-menu="' + esc(menu) + '">' + esc(menu) + '</button>');
     });
     chipsEl.innerHTML = html.join('');
+    if (chipHint) {
+      chipHint.textContent = state.kind === 'dinner' ? '(국 ' + DINNER_MENUS.length + '종)' : '(덮밥·카레 ' + LUNCH_MENUS.length + '종)';
+    }
   }
 
   function refreshChips(){
+    buildChips();
     var val = state.kind === 'lunch' ? inLunch.value : inDinner.value;
     var parts = splitMenu(val);
     var nodes = chipsEl.querySelectorAll('.chip');
