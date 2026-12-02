@@ -585,6 +585,57 @@
     font-size:10.2px;line-height:1.6;color:#A99086;letter-spacing:-.1px;
   }
   .np-foot b{font-family:"Jua",sans-serif;font-weight:400;color:#8C6A5E}
+  /* ── 😋 아기 입맛 노트 (읽기 전용 · 귀니가 톡 듣고 업데이트) ── */
+  .tastenote{
+    margin-top:10px;padding:10px 11px 11px;border-radius:18px;
+    background:linear-gradient(180deg,#FFFFFF,#FFFAF6);
+    border:1.4px solid #FBE7D9;
+    box-shadow:0 4px 14px -8px rgba(210,164,140,.5),inset 0 1px 0 #fff;
+  }
+  .tn-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 2px 8px}
+  .tn-head b{
+    display:flex;align-items:center;gap:4px;
+    font-family:"Jua",sans-serif;font-weight:400;font-size:14px;color:#8C6A5E;letter-spacing:-.2px;
+  }
+  .tn-head b .tn-ic{font-size:13.5px;line-height:1}
+  .tn-head .tn-sub{font-size:10px;color:#C0AFA4;letter-spacing:-.2px;white-space:nowrap}
+  .tn-group{border-radius:14px;padding:7px 9px 8px}
+  .tn-group + .tn-group{margin-top:7px}
+  .tn-group.good{background:linear-gradient(180deg,#F3FBF4,#FAFFFB);border:1.2px solid #DCEFE0}
+  .tn-group.meh{background:linear-gradient(180deg,#FFFAEA,#FFFDF6);border:1.2px dashed #F2E1B4}
+  .tn-gh{display:flex;align-items:center;gap:5px;padding:0 1px 5px}
+  .tn-gh .tn-di{font-size:11px;line-height:1}
+  .tn-gh b{font-family:"Jua",sans-serif;font-weight:400;font-size:11.5px;letter-spacing:-.2px}
+  .tn-group.good .tn-gh b{color:#5C8A63}
+  .tn-group.meh .tn-gh b{color:#A5832F}
+  .tn-gh .tn-cnt{
+    margin-left:auto;font-family:"Jua",sans-serif;font-size:9.5px;color:#B9A79C;
+    background:#fff;border:1px solid #F2E7DD;border-radius:999px;padding:1px 6px;line-height:1.3;
+  }
+  .tn-list{list-style:none;margin:0;padding:0}
+  .tn-item{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;padding:5px 2px}
+  .tn-item + .tn-item{border-top:1px dashed rgba(180,150,130,.24)}
+  .tn-date{
+    flex:0 0 auto;font-family:"Jua",sans-serif;font-size:9.5px;color:#6E9A76;
+    background:#EDF7EF;border-radius:6px;padding:1.5px 5px;line-height:1.3;
+  }
+  .tn-group.meh .tn-date{background:#FFF5DF;color:#B09045}
+  .tn-dish{
+    flex:0 1 auto;min-width:0;
+    font-family:"Jua",sans-serif;font-weight:400;font-size:12.5px;color:#4E3B33;
+    letter-spacing:-.3px;line-height:1.35;word-break:keep-all;
+  }
+  .tn-dish em{font-style:normal;color:#B4866F}
+  .tn-memo{
+    flex:0 0 auto;font-size:10px;color:#8C7A6E;letter-spacing:-.2px;
+    background:#fff;border:1px solid #F1E5DB;border-radius:999px;padding:1.5px 7px;line-height:1.35;
+  }
+  @media (max-width:360px){
+    .tn-head .tn-sub{display:none}
+    .tn-dish{font-size:12px}
+    .tn-memo{font-size:9.5px}
+  }
+
   @media (max-width:360px){
     .newsbtn{font-size:10px;padding:3px 7px 4px}
     .hright .cloud{width:58px;height:46px}
@@ -873,6 +924,39 @@
 
       <div class="grid month" id="gridM"></div>
     </div>
+
+    <!-- 😋 아기 입맛 노트 (읽기 전용 · 귀니가 톡 듣고 업데이트) -->
+    <section class="tastenote" id="tasteNote" aria-labelledby="tnTitle">
+      <div class="tn-head">
+        <b id="tnTitle"><span class="tn-ic" aria-hidden="true">😋</span>아기 입맛 노트</b>
+        <span class="tn-sub">귀니가 들은 대로 적어둬요</span>
+      </div>
+      <div class="tn-group good">
+        <div class="tn-gh"><span class="tn-di" aria-hidden="true">💚</span><b>잘 먹어요</b><span class="tn-cnt">2</span></div>
+        <ul class="tn-list">
+          <li class="tn-item">
+            <span class="tn-date">12/2</span>
+            <span class="tn-dish">소고기 마파두부 덮밥 <em>+ 굴소스</em></span>
+            <span class="tn-memo">점심 완밥!</span>
+          </li>
+          <li class="tn-item">
+            <span class="tn-date">12/2</span>
+            <span class="tn-dish">시금치나물</span>
+            <span class="tn-memo">저녁에 엄청 좋아함</span>
+          </li>
+        </ul>
+      </div>
+      <div class="tn-group meh">
+        <div class="tn-gh"><span class="tn-di" aria-hidden="true">💛</span><b>별로였어요</b><span class="tn-cnt">1</span></div>
+        <ul class="tn-list">
+          <li class="tn-item">
+            <span class="tn-date">12/2</span>
+            <span class="tn-dish">물만두</span>
+            <span class="tn-memo">계속 뱉음</span>
+          </li>
+        </ul>
+      </div>
+    </section>
   </section>
 
   <!-- 냉장고 재고 -->
