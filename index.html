@@ -98,7 +98,7 @@
     transform:rotate(9deg);pointer-events:none;
   }
 
-  .brief-h{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 1px 9px}
+  .brief-h{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 1px 8px}
   .brief-h b{font-family:"Jua",sans-serif;font-weight:400;font-size:14px;color:#B26A55;letter-spacing:-.2px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
   .bdate{display:flex;align-items:center;gap:4px;flex:0 0 auto}
   .bnav{
@@ -122,16 +122,16 @@
   .btoday[hidden]{display:none}
   .btoday:active{background:#FFE7DB}
 
-  .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:8px}
+  .badges{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:7px}
   .badges.only-age{grid-template-columns:1fr}
   .badge{
-    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-    min-width:0;padding:5px 10px 6px;border-radius:15px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-width:0;padding:3px 8px 4px;border-radius:12px;
     font-weight:400;letter-spacing:-.2px;
   }
-  .badge .bl{display:flex;align-items:center;gap:3px;font-size:10px;line-height:1.2;opacity:.9;white-space:nowrap}
-  .badge .bm{font-family:"Jua",sans-serif;font-weight:400;font-size:16px;line-height:1.22;letter-spacing:-.4px;white-space:nowrap}
-  .badge .bs{font-size:10.5px;line-height:1.2;opacity:.85;white-space:nowrap}
+  .badge .bm{display:flex;align-items:center;justify-content:center;gap:4px;font-family:"Jua",sans-serif;font-weight:400;font-size:13.5px;line-height:1.15;letter-spacing:-.4px;white-space:nowrap}
+  .badge .bm .bi{font-size:12px;line-height:1;transform:translateY(-.5px)}
+  .badge .bs{width:100%;text-align:center;font-size:10px;line-height:1.15;letter-spacing:-.1px;opacity:.82;white-space:nowrap}
   .badge.age{background:linear-gradient(180deg,#FFEFE6,#FFE3D7);border:1.3px solid #FFCDB9;color:#C2674F}
   .badge.age .bm{color:#B4573C}
   .badge.ci{background:linear-gradient(180deg,#F4F0FE,#E9E2FA);border:1.3px solid #DCD1F7;color:#625A9C}
@@ -486,8 +486,9 @@
     .grid.month .day{min-height:70px}
     .tab{font-size:11px}
     .tab .ic{display:none}
-    .badge .bm{font-size:14.5px}
-    .badge .bl,.badge .bs{font-size:9.5px}
+    .badge .bm{font-size:12.5px}
+    .badge .bm .bi{font-size:11px}
+    .badge .bs{font-size:9.5px}
   }
 </style>
 </head>
@@ -530,13 +531,11 @@
     </div>
     <div class="badges">
       <div class="badge age" id="ageBadge">
-        <span class="bl">🐥 우리 아기</span>
-        <b class="bm" id="ageMain">계산 중…</b>
+        <b class="bm"><span class="bi" aria-hidden="true">🐥</span><span id="ageMain">계산 중…</span></b>
         <span class="bs" id="ageSub"></span>
       </div>
       <div class="badge ci" id="ciBadge">
-        <span class="bl">🦻🏻 소리들은지</span>
-        <b class="bm" id="ciMain">계산 중…</b>
+        <b class="bm"><span class="bi" aria-hidden="true">🦻🏻</span><span id="ciMain">계산 중…</span></b>
         <span class="bs" id="ciSub"></span>
       </div>
     </div>
@@ -1101,7 +1100,7 @@
         ciEl.hidden = false;
         if (badgeWrap) badgeWrap.classList.remove('only-age');
         $b('ciMain').textContent = ci.months + '개월 ' + ci.days + '일';
-        $b('ciSub').textContent = ci.total + '일째';
+        $b('ciSub').textContent = '소리들은지 ' + ci.total + '일째';
       } else {
         ciEl.hidden = true;
         if (badgeWrap) badgeWrap.classList.add('only-age');
