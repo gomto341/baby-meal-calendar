@@ -167,6 +167,8 @@
   .sch .sci{font-size:11.5px;line-height:1}
   .sch b{font-family:"Jua",sans-serif;font-weight:400;font-size:12px}
   .sch.care{background:linear-gradient(180deg,#F1FBF4,#E3F5EA);border-color:#CBEBD8;color:#4B7C62}
+  .sch.tt{background:linear-gradient(180deg,#FFF7F2,#FFEAE0);border-color:#FBD3C3;color:#B4573C}
+  .sch.holi{background:linear-gradient(180deg,#FFF4F5,#FFE8EB);border-color:#F8D3D8;color:#C25360}
   .sch.lang{background:linear-gradient(180deg,#F6F4FE,#EDEAFB);border-color:#DCD5F6;color:#585393}
   .sch.todayp .sci{filter:saturate(1.15)}
 
@@ -307,6 +309,76 @@
   .grid.month .dnum{font-size:10px;height:14px;min-width:14px}
   .grid.month .m{font-size:clamp(8px,2.1vw,10px);line-height:1.18;padding:1.5px 2px;border-radius:5px;border-left-width:2px}
   .grid.month .m .t{-webkit-line-clamp:2}
+
+  /* ── 일정 달력 (메인) ── */
+  .grid.cal{row-gap:4px}
+  .grid.cal .day{min-height:64px;padding:3px 2px 4px;border-radius:11px;gap:2px}
+  .grid.cal .dnum{font-size:10.5px;height:14px;min-width:14px}
+  .grid.cal .mstart{font-size:6px;top:5px;right:3px}
+  .grid.cal .day.sched{border-color:#F7E0CF;background:linear-gradient(180deg,#FFFFFF,#FFFBF7)}
+  .grid.cal .day.sun.sched{background:linear-gradient(180deg,#FFFFFF,#FFFAFA)}
+  .grid.cal .day.sat.sched{background:linear-gradient(180deg,#FFFFFF,#FAFBFF)}
+  .grid.cal .day.today.sched{background:linear-gradient(180deg,#FFF7F0,#FFEFF1)}
+  .ev{
+    display:block;border-radius:5px;padding:1px 2px 1px 3px;
+    font-size:clamp(7.3px,1.9vw,9px);line-height:1.2;letter-spacing:-.35px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    border-left:2px solid #FBDCCB;
+  }
+  .ev.tt{background:linear-gradient(180deg,#FFF3EC,#FFE7DB);border-left-color:#FF9E80;color:#B4573C}
+  .ev.lang{background:linear-gradient(180deg,#F5F2FE,#EBE6FA);border-left-color:#A99BE8;color:#544C92}
+  .ev.care{background:linear-gradient(180deg,#F1FBF4,#E1F4E9);border-left-color:#8ACDA8;color:#4B7C62}
+  .ev.holi{background:linear-gradient(180deg,#FFF3F4,#FFE7EB);border-left-color:#F2929F;color:#C25360}
+  .ev.more{background:#FBF4EE;border-left-color:#EBD9CB;color:#B39C8D;text-align:center;padding-left:2px}
+
+  .legend.sched-leg{gap:7px;font-size:9.5px;flex-wrap:wrap;row-gap:2px}
+  .legend .g{display:inline-flex;align-items:center;gap:3px;color:#8E7668;white-space:nowrap}
+  .legend .g .sw{width:7px;height:7px;border-radius:2.5px;display:inline-block;flex:0 0 auto}
+  .legend .g.tt .sw{background:#FFB79B}
+  .legend .g.lang .sw{background:#B7A9EE}
+  .legend .g.care .sw{background:#9AD9B8}
+  .legend .g.holi .sw{background:#F6A2AE}
+
+  /* ── 식단 탭 안의 2주 / 한 달 전환 ── */
+  .viewseg{display:flex;background:#FBF2E9;border:1.3px solid #F8E7D9;border-radius:14px;padding:3px;margin:0 1px 7px}
+  .viewseg button{
+    flex:1;border:0;background:transparent;font-family:"Jua",sans-serif;font-size:12.5px;
+    color:#B09A8E;padding:7px 6px;border-radius:11px;cursor:pointer;letter-spacing:-.2px;white-space:nowrap;
+  }
+  .viewseg button.on{background:#fff;color:#D9705B;box-shadow:0 2px 6px -2px rgba(226,158,131,.5),0 0 0 1.2px #FFE0CE inset}
+
+  /* ── 하루 자세히 보기 (일정 + 식단) ── */
+  .dsec{margin-bottom:9px}
+  .dsec-h{display:flex;align-items:center;gap:5px;padding:2px 3px 6px;font-family:"Jua",sans-serif;font-size:12.5px;color:#9A86A6;letter-spacing:-.2px}
+  .dsec-h .di{font-size:12px;line-height:1}
+  .dlist{display:flex;flex-direction:column;gap:5px}
+  .drow{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border-radius:13px;background:#fff;border:1.3px solid #F6E8DC}
+  .drow.tt{background:linear-gradient(180deg,#FFF8F4,#FFEFE7);border-color:#FBDCCB}
+  .drow.lang{background:linear-gradient(180deg,#F7F5FE,#EEEAFB);border-color:#DCD5F6}
+  .drow.care{background:linear-gradient(180deg,#F3FCF6,#E5F6EC);border-color:#CBEBD8}
+  .drow.holi{background:linear-gradient(180deg,#FFF5F6,#FFE9EC);border-color:#F8D3D8}
+  .drow .di{flex:0 0 auto;font-size:13px;line-height:1.5}
+  .drow .dm{flex:1 1 auto;min-width:0}
+  .drow .dl{display:flex;align-items:baseline;gap:6px}
+  .drow .dl b{flex:1 1 auto;min-width:0;font-family:"Jua",sans-serif;font-weight:400;font-size:13.5px;letter-spacing:-.3px;color:#4E3B33;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .drow .dtime{flex:0 0 auto;font-family:"Jua",sans-serif;font-size:10px;color:#B08A76;background:#FFF3EA;border-radius:7px;padding:2px 6px;line-height:1.25;white-space:nowrap}
+  .drow .dmeta{display:block;margin-top:2px;font-size:10px;color:#B5A193;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dempty{padding:14px 10px;text-align:center;font-size:12px;color:#BDAEA4;background:#FFFDFB;border:1.3px dashed #F2E2D4;border-radius:13px}
+  .dmeal{display:flex;flex-direction:column;gap:5px}
+  .dmrow{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:13px;border:1.3px solid #FCE3B9;background:linear-gradient(180deg,#FFF9EB,#FFF2DC)}
+  .dmrow.dinner{border-color:#E0D8F6;background:linear-gradient(180deg,#F7F4FE,#F0ECFB)}
+  .dmrow .di{font-size:12.5px;line-height:1}
+  .dmrow b{flex:0 0 auto;font-family:"Jua",sans-serif;font-weight:400;font-size:11px;color:#A26A25}
+  .dmrow.dinner b{color:#4B4888}
+  .dmrow .dmt{flex:1 1 auto;min-width:0;font-size:12px;color:#6E5A50;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dmrow .dmt.none{color:#C6B8B0;font-size:11.5px}
+  .sheet.dsheet .sheet-body{padding-top:0}
+  .dmealbtn{
+    width:100%;border:0;background:linear-gradient(180deg,#FFD8A8,#FFC98C);color:#8A5B24;font-family:"Jua",sans-serif;
+    font-size:15px;padding:12px;border-radius:15px;cursor:pointer;letter-spacing:-.2px;
+    box-shadow:0 8px 18px -8px rgba(240,180,110,.65);
+  }
+  .dmealbtn:active{background:linear-gradient(180deg,#FFCE96,#FFBE78)}
 
   /* ── 재고 현황 (냉장고) ── */
   .stock{padding:0 2px}
@@ -551,71 +623,106 @@
   </section>
 
   <div class="tabs" role="tablist" aria-label="화면 선택">
-    <button type="button" class="tab on" id="tab2w" role="tab" aria-selected="true" aria-controls="panel2w" data-tab="2w">
-      <span class="ic">📅</span>2주 식단
+    <button type="button" class="tab on" id="tabCal" role="tab" aria-selected="true" aria-controls="panelCal" data-tab="cal">
+      <span class="ic">📅</span>일정 달력
     </button>
-    <button type="button" class="tab" id="tabMonth" role="tab" aria-selected="false" aria-controls="panelMonth" data-tab="month">
-      <span class="ic">📆</span>전체 달력
+    <button type="button" class="tab" id="tabMeals" role="tab" aria-selected="false" aria-controls="panelMeals" data-tab="meals">
+      <span class="ic">🍚</span>아기 식단
     </button>
     <button type="button" class="tab" id="tabStock" role="tab" aria-selected="false" aria-controls="panelStock" data-tab="stock">
       <span class="ic">🧊</span>냉장고<span class="tabbadge" id="stockBadge">0</span>
     </button>
   </div>
 
-  <!-- 2주 식단 -->
-  <section class="panel" id="panel2w" role="tabpanel" aria-labelledby="tab2w">
+  <!-- 일정 달력 (메인) -->
+  <section class="panel" id="panelCal" role="tabpanel" aria-labelledby="tabCal">
     <div class="monthbar">
-      <button type="button" class="nav" id="prev2w" aria-label="이전 2주">‹</button>
+      <button type="button" class="nav" id="prevC" aria-label="이전 달">‹</button>
       <div class="mlabel">
-        <b id="label2w" aria-live="polite">불러오는 중…</b>
-        <span id="sub2w"></span>
+        <b id="labelC" aria-live="polite">2026년 12월</b>
+        <span id="subC"></span>
       </div>
-      <button type="button" class="nav" id="next2w" aria-label="다음 2주">›</button>
-      <button type="button" class="todaybtn" id="today2w">오늘</button>
+      <button type="button" class="nav" id="nextC" aria-label="다음 달">›</button>
+      <button type="button" class="todaybtn" id="todayC">오늘</button>
     </div>
 
     <div class="meta">
-      <div class="legend">
-        <span class="l">☀️ 점심</span>
-        <span class="d">🌙 저녁</span>
+      <div class="legend sched-leg">
+        <span class="g tt"><i class="sw" aria-hidden="true"></i>타임트리</span>
+        <span class="g lang"><i class="sw" aria-hidden="true"></i>언어청능</span>
+        <span class="g care"><i class="sw" aria-hidden="true"></i>돌봄</span>
+        <span class="g holi"><i class="sw" aria-hidden="true"></i>공휴일</span>
       </div>
-      <div class="sum" id="sum2w"></div>
+      <div class="sum" id="sumC">날짜를 탭</div>
+    </div>
+
+    <div class="wd">
+      <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+    </div>
+
+    <div class="grid cal" id="gridC"></div>
+  </section>
+
+  <!-- 아기 식단 -->
+  <section class="panel" id="panelMeals" role="tabpanel" aria-labelledby="tabMeals" hidden>
+    <div class="viewseg" id="mealSeg" role="group" aria-label="식단 보기 전환">
+      <button type="button" data-view="2w" class="on" aria-pressed="true">🗓️ 2주 식단</button>
+      <button type="button" data-view="month" aria-pressed="false">📆 한 달 식단</button>
     </div>
 
     <div class="warn" id="warn" hidden>지금 화면에선 자동 저장이 안 돼요. 파일을 사파리·크롬으로 열면 자동 저장돼요.</div>
 
-    <div class="wd">
-      <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
-    </div>
-
-    <div class="grid" id="grid2w"></div>
-  </section>
-
-  <!-- 전체 달력 -->
-  <section class="panel" id="panelMonth" role="tabpanel" aria-labelledby="tabMonth" hidden>
-    <div class="monthbar">
-      <button type="button" class="nav" id="prevM" aria-label="이전 달">‹</button>
-      <div class="mlabel">
-        <b id="labelM" aria-live="polite">2026년 12월</b>
-        <span id="subM"></span>
+    <div id="mealView2w">
+      <div class="monthbar">
+        <button type="button" class="nav" id="prev2w" aria-label="이전 2주">‹</button>
+        <div class="mlabel">
+          <b id="label2w" aria-live="polite">불러오는 중…</b>
+          <span id="sub2w"></span>
+        </div>
+        <button type="button" class="nav" id="next2w" aria-label="다음 2주">›</button>
+        <button type="button" class="todaybtn" id="today2w">오늘</button>
       </div>
-      <button type="button" class="nav" id="nextM" aria-label="다음 달">›</button>
-      <button type="button" class="todaybtn" id="todayM">오늘</button>
-    </div>
 
-    <div class="meta">
-      <div class="legend">
-        <span class="l">☀️ 점심</span>
-        <span class="d">🌙 저녁</span>
+      <div class="meta">
+        <div class="legend">
+          <span class="l">☀️ 점심</span>
+          <span class="d">🌙 저녁</span>
+        </div>
+        <div class="sum" id="sum2w"></div>
       </div>
-      <div class="sum" id="sumM"></div>
+
+      <div class="wd">
+        <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+      </div>
+
+      <div class="grid" id="grid2w"></div>
     </div>
 
-    <div class="wd">
-      <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
-    </div>
+    <div id="mealViewMonth" hidden>
+      <div class="monthbar">
+        <button type="button" class="nav" id="prevM" aria-label="이전 달">‹</button>
+        <div class="mlabel">
+          <b id="labelM" aria-live="polite">2026년 12월</b>
+          <span id="subM"></span>
+        </div>
+        <button type="button" class="nav" id="nextM" aria-label="다음 달">›</button>
+        <button type="button" class="todaybtn" id="todayM">오늘</button>
+      </div>
 
-    <div class="grid month" id="gridM"></div>
+      <div class="meta">
+        <div class="legend">
+          <span class="l">☀️ 점심</span>
+          <span class="d">🌙 저녁</span>
+        </div>
+        <div class="sum" id="sumM"></div>
+      </div>
+
+      <div class="wd">
+        <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+      </div>
+
+      <div class="grid month" id="gridM"></div>
+    </div>
   </section>
 
   <!-- 냉장고 재고 -->
@@ -696,6 +803,34 @@
   </div>
 </div>
 
+<div class="sheet dsheet" id="dSheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <button type="button" class="snav" id="dPrev" aria-label="이전 날">‹</button>
+    <div class="stitle">
+      <b id="dTitle">12월 2일<em>수</em></b>
+      <span id="dSub">오늘 일정</span>
+    </div>
+    <button type="button" class="snav" id="dNext" aria-label="다음 날">›</button>
+    <button type="button" class="x" id="dClose" aria-label="닫기">✕</button>
+  </div>
+
+  <div class="sheet-body">
+    <div class="dsec">
+      <div class="dsec-h"><span class="di" aria-hidden="true">🗓️</span><b>이날 일정</b></div>
+      <div class="dlist" id="dSched"></div>
+    </div>
+    <div class="dsec">
+      <div class="dsec-h"><span class="di" aria-hidden="true">🍚</span><b>아기 식단</b></div>
+      <div class="dmeal" id="dMeal"></div>
+    </div>
+  </div>
+
+  <div class="sheet-foot">
+    <button type="button" class="dmealbtn" id="dMealEdit">🍚 이날 식단 기록하기</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
@@ -737,8 +872,9 @@
 
   var data = {};
   var view2w = new Date();          // 2주 창의 첫 일요일
-  var viewMonth = new Date();       // 전체 달력이 보여 주는 달의 1일
-  var state = { date: null, kind: 'lunch', dirty: false, armTimer: null, tab: '2w' };
+  var viewMonth = new Date();       // (식단) 전체 달력이 보여 주는 달의 1일
+  var viewCal = new Date();         // (일정) 메인 달력이 보여 주는 달의 1일
+  var state = { date: null, kind: 'lunch', dirty: false, armTimer: null, tab: 'cal', mealView: '2w', fromDay: false };
   var saveTimer = null, toastTimer = null;
 
   /* ───── helpers ───── */
@@ -770,6 +906,7 @@
 
   view2w = weekStart(new Date());
   viewMonth = monthStart(new Date());
+  viewCal = monthStart(new Date());
 
   function toast(msg){
     toastEl.textContent = msg;
@@ -950,9 +1087,141 @@
     sumM.textContent = count ? '이 달 ' + count + '일 기록' : '기록 없음';
   }
 
+  /* ───── 일정 달력 (메인) ───── */
+  function calCellHtml(dt, tk){
+    var k = keyOf(dt), d = dt.getDate(), wd = dt.getDay();
+    var items = schedulesFor(k);
+    var cls = 'day';
+    if (wd === 0) cls += ' sun';
+    if (wd === 6) cls += ' sat';
+    if (k === tk) cls += ' today';
+    if (items.length) cls += ' has sched';
+
+    // 같은 날 돌봄이 둘(낮·저녁)이어도 칸에는 '돌봄' 한 번만 (자세히 보기에서 둘 다 보임)
+    var cell = [], seenCare = false;
+    items.forEach(function(it){
+      if (it.cls === 'care') {
+        if (seenCare) return;
+        seenCare = true;
+      }
+      cell.push(it);
+    });
+
+    var shown = cell, extra = 0;
+    if (cell.length > 3) { shown = cell.slice(0, 2); extra = cell.length - 2; }
+
+    var aria = (dt.getMonth() + 1) + '월 ' + d + '일 ' + WD[wd] + '요일';
+    aria += items.length
+      ? ', ' + items.map(function(it){ return it.name + ' ' + it.time; }).join(', ')
+      : ', 일정 없음';
+    var rec = data[k] || {};
+    if (rec.lunch) aria += ', 점심 ' + rec.lunch;
+    if (rec.dinner) aria += ', 저녁 ' + rec.dinner;
+    aria += '. 눌러서 하루 자세히 보기';
+
+    var html = '<button type="button" class="' + cls + '" data-date="' + k + '" aria-label="' + esc(aria) + '">' +
+      ((d === 1) ? '<em class="mstart">' + (dt.getMonth() + 1) + '월</em>' : '') +
+      '<span class="dnum">' + d + '</span>';
+    shown.forEach(function(it){
+      html += '<span class="ev ' + it.cls + '">' + esc(it.short || it.name) + '</span>';
+    });
+    if (extra) html += '<span class="ev more">+' + extra + '</span>';
+    return html + '</button>';
+  }
+
+  function renderCal(){
+    var y = viewCal.getFullYear(), m = viewCal.getMonth();
+    var labelC = $('labelC'), subC = $('subC'), gridC = $('gridC');
+    if (!gridC) return;
+
+    labelC.textContent = y + '년 ' + (m + 1) + '월';
+
+    var mk = y + '-' + pad(m + 1);
+    var n = TT_MONTH_COUNT[mk] || 0;
+    var holN = 0;
+    Object.keys(TT_HOLI).forEach(function(hk){ if (hk.slice(0, 7) === mk) holN++; });
+    if (n) subC.textContent = '타임트리 ' + n + '개' + (holN ? ' · 공휴일 ' + holN : '');
+    else subC.textContent = '타임트리 일정은 12월분만 담겨 있어요';
+
+    var firstDow = new Date(y, m, 1).getDay();
+    var days = new Date(y, m + 1, 0).getDate();
+    var tk = todayKey();
+    var html = [], i;
+
+    for (i = 0; i < firstDow; i++) html.push('<div class="blank" aria-hidden="true"></div>');
+    for (i = 1; i <= days; i++) html.push(calCellHtml(new Date(y, m, i), tk));
+    gridC.innerHTML = html.join('');
+  }
+
+  /* ───── 하루 자세히 보기 시트 ───── */
+  var dSheet = $('dSheet');
+  var dKey = null;
+
+  function dayRowHtml(it){
+    return '<div class="drow ' + it.cls + '">' +
+      '<span class="di" aria-hidden="true">' + it.icon + '</span>' +
+      '<div class="dm">' +
+        '<div class="dl"><b>' + esc(it.name) + '</b><span class="dtime">' + esc(it.time) + '</span></div>' +
+        (it.meta ? '<span class="dmeta">' + esc(it.meta) + '</span>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  function fillDaySheet(){
+    if (!dKey) return;
+    var k = dKey, dt = isoToDate(k), today = todayKey();
+    var list = schedulesFor(k);
+    var tEl = $('dTitle'), sEl = $('dSub'), schEl = $('dSched'), mealEl = $('dMeal');
+
+    if (tEl) tEl.innerHTML = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일<em>' + WD[dt.getDay()] + '</em>';
+    if (sEl) {
+      sEl.textContent = (k === today ? '오늘 · ' : '') + (list.length ? '일정 ' + list.length + '개' : '일정 없음');
+      sEl.className = (k === today) ? 'todayp' : '';
+    }
+    if (schEl) {
+      schEl.innerHTML = list.length
+        ? list.map(dayRowHtml).join('')
+        : '<div class="dempty">이날은 잡힌 일정이 없어요 🌱</div>';
+    }
+    if (mealEl) {
+      var rec = data[k] || {};
+      mealEl.innerHTML =
+        '<div class="dmrow lunch"><span class="di" aria-hidden="true">☀️</span><b>점심</b>' +
+          '<span class="dmt' + (rec.lunch ? '' : ' none') + '">' + esc(rec.lunch || '아직 비어 있어요') + '</span></div>' +
+        '<div class="dmrow dinner"><span class="di" aria-hidden="true">🌙</span><b>저녁</b>' +
+          '<span class="dmt' + (rec.dinner ? '' : ' none') + '">' + esc(rec.dinner || '아직 비어 있어요') + '</span></div>';
+    }
+  }
+
+  function openDaySheet(k){
+    dKey = k;
+    fillDaySheet();
+    overlay.classList.add('on');
+    dSheet.classList.add('on');
+    document.body.classList.add('lock');
+  }
+
+  function closeDaySheet(keepOverlay){
+    dSheet.classList.remove('on');
+    dKey = null;
+    if (!keepOverlay) {
+      overlay.classList.remove('on');
+      document.body.classList.remove('lock');
+    }
+  }
+
+  function shiftDaySheet(delta){
+    if (!dKey) return;
+    var dt = isoToDate(dKey);
+    dt.setDate(dt.getDate() + delta);
+    dKey = keyOf(dt);
+    fillDaySheet();
+  }
+
   function render(){
     render2w();
     renderMonth();
+    renderCal();
   }
 
   /* ───── 오늘의 브리핑 (과거 날짜 넘겨보기) ───── */
@@ -990,6 +1259,59 @@
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
   function dayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 
+  /* ───── 타임트리 12월 전체 일정 (index.html 내장 폴백 + timetree-events.json) ───── */
+  // 같은 JSON이 저장소 timetree-events.json 에도 있다. 불러오면 그쪽을 쓰고,
+  // 오프라인·로컬 파일로 열 때는 이 내장 데이터로 바로 보여 준다.
+  var TIMETREE_FALLBACK = {"source":"TimeTree (timetreeapp.com), 계정 pearglass77@gmail.com","read_at":"2026-12-02T10:35:00+09:00","month":"2026-12","calendars":[{"name":"💗요리랑헌덩이랑💗","id":"sSqxQLwUZPuG","event_count_dec":17},{"name":"개인","id":"F5Groxs64UP5","event_count_dec":1}],"note":"두 캘린더 모두 표시(Select all) 상태에서 읽었고, 캘린더별 필터로 소속을 각각 확인했다. 12월 일정은 전부 '종일(all-day)' 일정이며 시간이 지정된 일정은 없다. 크리스마스 이브/성탄절/새해 전날/신정은 이벤트가 아니라 캘린더에 표시되는 공휴일 항목이다(클릭해도 상세가 열리지 않음).","events":[{"date":"2026-12-05","end_date":"2026-12-05","weekday":"토","title":"이헌준 결혼","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"함께하는일정","repeat":null},{"date":"2026-12-06","end_date":"2026-12-06","weekday":"일","title":"도헌이네","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"유리개인","repeat":null},{"date":"2026-12-09","end_date":"2026-12-09","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-10","end_date":"2026-12-10","weekday":"목","title":"곗돈","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"기타","repeat":"매월 10일"},{"date":"2026-12-11","end_date":"2026-12-11","weekday":"금","title":"언치10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 금요일"},{"date":"2026-12-11","end_date":"2026-12-11","weekday":"금","title":"청년통장지급일","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"기타","repeat":null},{"date":"2026-12-14","end_date":"2026-12-14","weekday":"월","title":"고진희생신","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"생일,기념일","repeat":"매년"},{"date":"2026-12-16","end_date":"2026-12-16","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-18","end_date":"2026-12-18","weekday":"금","title":"언치10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 금요일"},{"date":"2026-12-18","end_date":"2026-12-18","weekday":"금","title":"쌤휴가","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":null},{"date":"2026-12-18","end_date":"2026-12-18","weekday":"금","title":"유리회식","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"유리개인","repeat":null},{"date":"2026-12-21","end_date":"2026-12-21","weekday":"월","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":null},{"date":"2026-12-23","end_date":"2026-12-23","weekday":"수","title":"세루니생일","all_day":true,"start_time":null,"end_time":null,"calendar":"개인","label":"생일,기념일","repeat":"매년"},{"date":"2026-12-23","end_date":"2026-12-23","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-25","end_date":"2026-12-25","weekday":"금","title":"현카결제일","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"기타","repeat":"매월 25일"},{"date":"2026-12-28","end_date":"2026-12-28","weekday":"월","title":"율엄마생신","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"생일,기념일","repeat":"음력 11.20 반복(상세 표기 기준일 2024-01-01 = 음력 11.20)"},{"date":"2026-12-30","end_date":"2026-12-30","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-31","end_date":"2026-12-31","weekday":"목","title":"쌤휴가","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":null}],"holiday_markers":[{"date":"2026-12-24","weekday":"목","title":"크리스마스 이브"},{"date":"2026-12-25","weekday":"금","title":"성탄절"},{"date":"2026-12-31","weekday":"목","title":"새해 전날"},{"date":"2027-01-01","weekday":"금","title":"신정","note":"12월 달력 마지막 줄에 함께 보이는 1월 1일"}]};
+  var TIMETREE = TIMETREE_FALLBACK;
+  var TT_BY_DATE = null;      // 'YYYY-MM-DD' -> [이벤트]
+  var TT_HOLI = {};           // 'YYYY-MM-DD' -> 공휴일 이름
+  var TT_HOLI_SHORT = {};     // 'YYYY-MM-DD' -> 칸에 넣을 짧은 이름
+  var HOLI_SHORT = { '크리스마스 이브': '이브', '성탄절': '성탄절', '새해 전날': '새해전날', '신정': '신정' };
+  var TT_MONTH_COUNT = {};    // 'YYYY-MM' -> 타임트리 일정 수(원본 그대로)
+
+  function normTitle(s){ return String(s == null ? '' : s).replace(/\s+/g, ''); }
+  function isLangDow(wd){ return wd === 3 || wd === 5; }   // 수·금
+
+  // 타임트리 JSON을 날짜별로 펼쳐 둔다.
+  function buildTT(){
+    var src = (TIMETREE && typeof TIMETREE === 'object') ? TIMETREE : TIMETREE_FALLBACK;
+    var evs = (src && Array.isArray(src.events)) ? src.events : [];
+    var byDate = {}, holi = {}, counts = {};
+
+    evs.forEach(function(ev){
+      if (!ev || !/^\d{4}-\d{2}-\d{2}$/.test(String(ev.date || ''))) return;
+      var k = ev.date, mk = k.slice(0, 7);
+      counts[mk] = (counts[mk] || 0) + 1;
+      // 수·금 10:00 언어청능센터와 겹치는 '언치 10시'는 한 번만 보여 준다
+      if (isLangDow(isoToDate(k).getDay()) && normTitle(ev.title) === '언치10시') return;
+      var meta = [];
+      if (ev.calendar) meta.push(ev.calendar);
+      if (ev.label) meta.push(ev.label);
+      if (!byDate[k]) byDate[k] = [];
+      byDate[k].push({
+        cls: 'tt', icon: '💗', time: '종일', sortMin: -1,
+        name: ev.title || '일정', short: ev.title || '일정',
+        meta: meta.join(' · '), cal: ev.calendar || '', label: ev.label || ''
+      });
+    });
+
+    var hols = (src && Array.isArray(src.holiday_markers)) ? src.holiday_markers : [];
+    var holiShort = {};
+    hols.forEach(function(h){
+      if (h && /^\d{4}-\d{2}-\d{2}$/.test(String(h.date || ''))) {
+        var nm = h.title || '공휴일';
+        holi[h.date] = nm;
+        holiShort[h.date] = HOLI_SHORT[nm] || nm;
+      }
+    });
+
+    TT_BY_DATE = byDate;
+    TT_HOLI = holi;
+    TT_HOLI_SHORT = holiShort;
+    TT_MONTH_COUNT = counts;
+  }
+
   /* ───── 그날의 아기 일정 (언어청능센터·돌봄선생님) ───── */
   // 언어청능센터: 매주 수·금 10:00
   // 돌봄선생님: 2026년 12월 확정 일정 (윤지영 선생님 평일 09:00~13:00,
@@ -1001,7 +1323,7 @@
 
   function addCare(map, key, time, name){
     if (!map[key]) map[key] = [];
-    map[key].push({ cls: 'care', icon: '🤝', time: time, name: name });
+    map[key].push({ cls: 'care', icon: '🤝', time: time, name: name, short: '돌봄' });
   }
 
   // 2026년 12월 돌보미 일정표를 한 번만 만들어 둔다.
@@ -1030,19 +1352,34 @@
     return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 9999;
   }
 
-  // 그 날짜의 일정 목록 (언어청능센터 + 돌봄선생님), 시작 시각 순
+  // 그 날짜의 일정 목록 (공휴일 + 타임트리 + 언어청능센터 + 돌봄선생님), 시작 시각 순
   function schedulesFor(key){
+    if (!TT_BY_DATE) buildTT();
     var out = [], wd = isoToDate(key).getDay();
-    if (wd === 3 || wd === 5) out.push({ cls: 'lang', icon: '🗣️', time: '10:00', name: '언어청능센터' });
-    careFor(key).forEach(function(it){ out.push(it); });
-    out.sort(function(a, b){ return startMin(a.time) - startMin(b.time); });
+
+    if (TT_HOLI[key]) {
+      out.push({ cls: 'holi', icon: '🎉', time: '공휴일', sortMin: -2,
+                 name: TT_HOLI[key], short: TT_HOLI_SHORT[key] || TT_HOLI[key], meta: '' });
+    }
+    if (isLangDow(wd)) {
+      out.push({ cls: 'lang', icon: '🗣️', time: '10:00', sortMin: 600,
+                 name: '언어청능센터', short: '언어청능', meta: '매주 수·금' });
+    }
+    careFor(key).forEach(function(it){
+      out.push({ cls: it.cls, icon: it.icon, time: it.time, sortMin: startMin(it.time),
+                 name: it.name, short: it.short, meta: '돌봄서비스' });
+    });
+    (TT_BY_DATE[key] || []).forEach(function(it){ out.push(it); });
+
+    out.sort(function(a, b){ return a.sortMin - b.sortMin; });
     return out;
   }
 
   function scheduleHtml(list){
     var html = [];
     list.forEach(function(it){
-      html.push('<span class="sch ' + it.cls + '">' +
+      html.push('<span class="sch ' + it.cls + '" title="' +
+        esc((it.meta ? it.meta + ' · ' : '') + it.time + ' ' + it.name) + '">' +
         '<span class="sci" aria-hidden="true">' + it.icon + '</span>' +
         '<b>' + esc(it.time) + '</b>' +
         '<span>' + esc(it.name) + '</span>' +
@@ -1367,19 +1704,41 @@
 
   /* ───── 탭 ───── */
   function setTab(name){
-    state.tab = (name === 'stock' || name === 'month') ? name : '2w';
+    state.tab = (name === 'stock' || name === 'meals') ? name : 'cal';
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
       var on = tabs[i].getAttribute('data-tab') === state.tab;
       tabs[i].classList.toggle('on', on);
       tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
     }
-    var p2 = $('panel2w'), pm = $('panelMonth'), ps = $('panelStock');
-    if (p2) p2.hidden = (state.tab !== '2w');
-    if (pm) pm.hidden = (state.tab !== 'month');
+    var pc = $('panelCal'), pme = $('panelMeals'), ps = $('panelStock');
+    if (pc) pc.hidden = (state.tab !== 'cal');
+    if (pme) pme.hidden = (state.tab !== 'meals');
     if (ps) ps.hidden = (state.tab !== 'stock');
     if (state.tab === 'stock') renderStock();
+    if (state.tab === 'cal') renderCal();
+    if (state.tab === 'meals') {
+      if (state.mealView === 'month') renderMonth(); else render2w();
+    }
     if (window.scrollTo) window.scrollTo(0, 0);
+  }
+
+  // 식단 탭 안의 2주 / 한 달 전환
+  function setMealView(v){
+    state.mealView = (v === 'month') ? 'month' : '2w';
+    var seg = $('mealSeg');
+    if (seg) {
+      var bs = seg.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) {
+        var on = bs[i].getAttribute('data-view') === state.mealView;
+        bs[i].classList.toggle('on', on);
+        bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    var v2 = $('mealView2w'), vm = $('mealViewMonth');
+    if (v2) v2.hidden = (state.mealView !== '2w');
+    if (vm) vm.hidden = (state.mealView !== 'month');
+    if (state.mealView === 'month') renderMonth(); else render2w();
   }
 
   function bindTabs(){
@@ -1440,8 +1799,9 @@
     refreshChips();
   }
 
-  function openSheet(k){
+  function openSheet(k, fromDay){
     state.date = k;
+    state.fromDay = !!fromDay;
     var rec = data[k] || {};
     state.kind = (rec.dinner && !rec.lunch) ? 'dinner' : 'lunch';
     fillSheet();
@@ -1456,11 +1816,14 @@
       state.dirty = false;
       toast('저장했어요');
     }
-    overlay.classList.remove('on');
+    var back = state.fromDay, k = state.date;
     sheet.classList.remove('on');
-    document.body.classList.remove('lock');
     state.date = null;
+    state.fromDay = false;
     disarmDelete();
+    if (back && k) { openDaySheet(k); return; }   // 하루 자세히 보기로 되돌아간다
+    overlay.classList.remove('on');
+    document.body.classList.remove('lock');
   }
 
   function setMeal(kind, value){
@@ -1497,9 +1860,47 @@
   if (g2) g2.addEventListener('click', onGridClick);
   if (gm) gm.addEventListener('click', onGridClick);
 
-  overlay.addEventListener('click', closeSheet);
+  // 일정 달력은 날짜를 누르면 하루 자세히 보기 시트가 열린다.
+  function onCalClick(e){
+    var btn = e.target.closest ? e.target.closest('.day') : null;
+    if (!btn) return;
+    openDaySheet(btn.getAttribute('data-date'));
+  }
+  var gc = $('gridC');
+  if (gc) gc.addEventListener('click', onCalClick);
+
+  overlay.addEventListener('click', function(){
+    if (dSheet.classList.contains('on')) { closeDaySheet(); return; }
+    closeSheet();
+  });
   $('closeBtn').addEventListener('click', closeSheet);
   $('doneBtn').addEventListener('click', closeSheet);
+
+  // 하루 자세히 보기 시트
+  $('dPrev').addEventListener('click', function(){ shiftDaySheet(-1); });
+  $('dNext').addEventListener('click', function(){ shiftDaySheet(1); });
+  $('dClose').addEventListener('click', function(){ closeDaySheet(); });
+  $('dMealEdit').addEventListener('click', function(){
+    var k = dKey;
+    if (!k) return;
+    closeDaySheet(true);
+    openSheet(k, true);
+  });
+
+  // 일정 달력 월 이동
+  $('prevC').addEventListener('click', function(){ viewCal = new Date(viewCal.getFullYear(), viewCal.getMonth() - 1, 1); renderCal(); });
+  $('nextC').addEventListener('click', function(){ viewCal = new Date(viewCal.getFullYear(), viewCal.getMonth() + 1, 1); renderCal(); });
+  $('todayC').addEventListener('click', function(){ viewCal = monthStart(new Date()); renderCal(); });
+
+  // 식단 2주 / 한 달 전환
+  var mseg = $('mealSeg');
+  if (mseg) {
+    mseg.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-view]') : null;
+      if (!b) return;
+      setMealView(b.getAttribute('data-view'));
+    });
+  }
 
   $('prev2w').addEventListener('click', function(){ view2w = addDays(view2w, -WINDOW_DAYS); render2w(); });
   $('next2w').addEventListener('click', function(){ view2w = addDays(view2w, WINDOW_DAYS); render2w(); });
@@ -1551,7 +1952,9 @@
   });
 
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && sheet.classList.contains('on')) closeSheet();
+    if (e.key !== 'Escape') return;
+    if (dSheet.classList.contains('on')) closeDaySheet();
+    else if (sheet.classList.contains('on')) closeSheet();
   });
 
   segEl.addEventListener('click', function(e){
@@ -1693,21 +2096,41 @@
     reader.readAsText(file, 'utf-8');
   });
 
+  /* ───── 타임트리 JSON 불러오기 (없으면 내장 폴백 유지) ───── */
+  function loadTimetree(){
+    if (typeof fetch !== 'function') return;
+    fetch('./timetree-events.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(d){
+        if (!d || !Array.isArray(d.events)) return;
+        TIMETREE = d;
+        TT_BY_DATE = null;
+        buildTT();
+        renderCal();
+        renderBrief(briefKey);
+        if (dKey) fillDaySheet();
+      })
+      .catch(function(){ /* 내장 폴백 유지 */ });
+  }
+
   /* ───── boot ───── */
   buildChips();
   if (!storageOK) markStorageFail();
   load();
+  buildTT();
   render();
   renderHeadSub();
   renderBrief();
   bindBrief();
   loadDailyTip();
+  loadTimetree();
   scheduleMidnight();
   loadStock();
   renderStock();
   bindStock();
   bindTabs();
-  setTab('2w');
+  setMealView('2w');
+  setTab('cal');
 })();
 </script>
 </body>

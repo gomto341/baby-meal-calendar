@@ -1,0 +1,36 @@
+{
+  "source": "TimeTree (timetreeapp.com), 계정 pearglass77@gmail.com",
+  "read_at": "2026-12-02T10:35:00+09:00",
+  "month": "2026-12",
+  "calendars": [
+    { "name": "💗요리랑헌덩이랑💗", "id": "sSqxQLwUZPuG", "event_count_dec": 17 },
+    { "name": "개인", "id": "F5Groxs64UP5", "event_count_dec": 1 }
+  ],
+  "note": "두 캘린더 모두 표시(Select all) 상태에서 읽었고, 캘린더별 필터로 소속을 각각 확인했다. 12월 일정은 전부 '종일(all-day)' 일정이며 시간이 지정된 일정은 없다. 크리스마스 이브/성탄절/새해 전날/신정은 이벤트가 아니라 캘린더에 표시되는 공휴일 항목이다(클릭해도 상세가 열리지 않음).",
+  "events": [
+    { "date": "2026-12-05", "end_date": "2026-12-05", "weekday": "토", "title": "이헌준 결혼", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "함께하는일정", "repeat": null },
+    { "date": "2026-12-06", "end_date": "2026-12-06", "weekday": "일", "title": "도헌이네", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "유리개인", "repeat": null },
+    { "date": "2026-12-09", "end_date": "2026-12-09", "weekday": "수", "title": "언치 10시", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "이진개인", "repeat": "매주 수요일" },
+    { "date": "2026-12-10", "end_date": "2026-12-10", "weekday": "목", "title": "곗돈", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "기타", "repeat": "매월 10일" },
+    { "date": "2026-12-11", "end_date": "2026-12-11", "weekday": "금", "title": "언치10시", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "이진개인", "repeat": "매주 금요일" },
+    { "date": "2026-12-11", "end_date": "2026-12-11", "weekday": "금", "title": "청년통장지급일", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "기타", "repeat": null },
+    { "date": "2026-12-14", "end_date": "2026-12-14", "weekday": "월", "title": "고진희생신", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "생일,기념일", "repeat": "매년" },
+    { "date": "2026-12-16", "end_date": "2026-12-16", "weekday": "수", "title": "언치 10시", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "이진개인", "repeat": "매주 수요일" },
+    { "date": "2026-12-18", "end_date": "2026-12-18", "weekday": "금", "title": "언치10시", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "이진개인", "repeat": "매주 금요일" },
+    { "date": "2026-12-18", "end_date": "2026-12-18", "weekday": "금", "title": "쌤휴가", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "이진개인", "repeat": null },
+    { "date": "2026-12-18", "end_date": "2026-12-18", "weekday": "금", "title": "유리회식", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "유리개인", "repeat": null },
+    { "date": "2026-12-21", "end_date": "2026-12-21", "weekday": "월", "title": "언치 10시", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "이진개인", "repeat": null },
+    { "date": "2026-12-23", "end_date": "2026-12-23", "weekday": "수", "title": "세루니생일", "all_day": true, "start_time": null, "end_time": null, "calendar": "개인", "label": "생일,기념일", "repeat": "매년" },
+    { "date": "2026-12-23", "end_date": "2026-12-23", "weekday": "수", "title": "언치 10시", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "이진개인", "repeat": "매주 수요일" },
+    { "date": "2026-12-25", "end_date": "2026-12-25", "weekday": "금", "title": "현카결제일", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "기타", "repeat": "매월 25일" },
+    { "date": "2026-12-28", "end_date": "2026-12-28", "weekday": "월", "title": "율엄마생신", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "생일,기념일", "repeat": "음력 11.20 반복(상세 표기 기준일 2024-01-01 = 음력 11.20)" },
+    { "date": "2026-12-30", "end_date": "2026-12-30", "weekday": "수", "title": "언치 10시", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "이진개인", "repeat": "매주 수요일" },
+    { "date": "2026-12-31", "end_date": "2026-12-31", "weekday": "목", "title": "쌤휴가", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "이진개인", "repeat": null }
+  ],
+  "holiday_markers": [
+    { "date": "2026-12-24", "weekday": "목", "title": "크리스마스 이브" },
+    { "date": "2026-12-25", "weekday": "금", "title": "성탄절" },
+    { "date": "2026-12-31", "weekday": "목", "title": "새해 전날" },
+    { "date": "2027-01-01", "weekday": "금", "title": "신정", "note": "12월 달력 마지막 줄에 함께 보이는 1월 1일" }
+  ]
+}
