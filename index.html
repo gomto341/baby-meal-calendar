@@ -1284,7 +1284,12 @@
   var TT_MONTH_COUNT = {};    // 'YYYY-MM' -> 타임트리 일정 수(원본 그대로)
 
   function normTitle(s){ return String(s == null ? '' : s).replace(/\s+/g, ''); }
+  // 언어청능센터는 기본이 매주 수·금 10:00. 아래 날짜는 쉬는 날이라 일정에서 뺀다.
+  var LANG_SKIP = { '2026-12-02': 1, '2026-12-04': 1 };   // 이번 주(12/2 수·12/4 금) 언치 없음
   function isLangDow(wd){ return wd === 3 || wd === 5; }   // 수·금
+  function isLangDay(key){
+    return isLangDow(isoToDate(key).getDay()) && !LANG_SKIP[key];
+  }
 
   // 타임트리 라벨 → 칩 색 클래스 (색은 CSS의 .l-* 팔레트, 원색은 라벨 관리에서 실측)
   var LABEL_CLASS = {
@@ -1312,7 +1317,7 @@
       var k = ev.date, mk = k.slice(0, 7);
       counts[mk] = (counts[mk] || 0) + 1;
       // 수·금 10:00 언어청능센터와 겹치는 '언치 10시'는 한 번만 보여 준다
-      if (isLangDow(isoToDate(k).getDay()) && normTitle(ev.title) === '언치10시') return;
+      if (isLangDay(k) && normTitle(ev.title) === '언치10시') return;
       if (!byDate[k]) byDate[k] = [];
       byDate[k].push({
         cls: 'tt', icon: '💗', time: '종일', sortMin: -1,
@@ -1339,7 +1344,7 @@
   }
 
   /* ───── 그날의 아기 일정 (언어청능센터·돌봄선생님) ───── */
-  // 언어청능센터: 매주 수·금 10:00
+  // 언어청능센터: 매주 수·금 10:00 (LANG_SKIP 날짜는 제외)
   // 돌봄선생님: 2026년 12월 확정 일정 (윤지영 선생님 평일 09:00~13:00,
   //             배상훈 선생님 화·목 18:00~22:00, 주말·공휴일 10:00~18:00)
   var YOON_SKIP = { '2026-12-18': 1, '2026-12-25': 1, '2026-12-31': 1 };
@@ -1386,13 +1391,13 @@
   // 그 날짜의 일정 목록 (공휴일 + 타임트리 + 언어청능센터 + 돌봄선생님), 시작 시각 순
   function schedulesFor(key){
     if (!TT_BY_DATE) buildTT();
-    var out = [], wd = isoToDate(key).getDay();
+    var out = [];
 
     if (TT_HOLI[key]) {
       out.push({ cls: 'holi', icon: '🎉', time: '공휴일', sortMin: -2,
                  name: TT_HOLI[key], short: TT_HOLI_SHORT[key] || TT_HOLI[key], meta: '' });
     }
-    if (isLangDow(wd)) {
+    if (isLangDay(key)) {
       out.push({ cls: 'lang', icon: '🗣️', time: '10:00', sortMin: 600,
                  name: '언어청능센터', short: '언어청능', meta: '매주 수·금' });
     }
