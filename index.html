@@ -122,14 +122,20 @@
   .btoday[hidden]{display:none}
   .btoday:active{background:#FFE7DB}
 
-  .badges{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding-bottom:9px}
+  .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:9px}
+  .badges.only-age{grid-template-columns:1fr}
   .badge{
-    display:inline-flex;align-items:center;gap:4px;
-    font-size:12.5px;font-weight:400;line-height:1.2;letter-spacing:-.2px;
-    padding:5px 11px 5.5px 9px;border-radius:999px;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+    min-width:0;padding:6px 10px 7px;border-radius:15px;
+    font-weight:400;letter-spacing:-.2px;
   }
+  .badge .bl{display:flex;align-items:center;gap:3px;font-size:10px;line-height:1.2;opacity:.9;white-space:nowrap}
+  .badge .bm{font-family:"Jua",sans-serif;font-weight:400;font-size:16px;line-height:1.22;letter-spacing:-.4px;white-space:nowrap}
+  .badge .bs{font-size:10.5px;line-height:1.2;opacity:.85;white-space:nowrap}
   .badge.age{background:linear-gradient(180deg,#FFEFE6,#FFE3D7);border:1.3px solid #FFCDB9;color:#C2674F}
+  .badge.age .bm{color:#B4573C}
   .badge.ci{background:linear-gradient(180deg,#F4F0FE,#E9E2FA);border:1.3px solid #DCD1F7;color:#625A9C}
+  .badge.ci .bm{color:#554C93}
   .badge[hidden]{display:none}
 
   /* ── 배지 / 일정 구분선 ── */
@@ -480,7 +486,8 @@
     .grid.month .day{min-height:70px}
     .tab{font-size:11px}
     .tab .ic{display:none}
-    .badge{font-size:11px}
+    .badge .bm{font-size:14.5px}
+    .badge .bl,.badge .bs{font-size:9.5px}
   }
 </style>
 </head>
@@ -522,8 +529,16 @@
       </div>
     </div>
     <div class="badges">
-      <span class="badge age" id="ageBadge">🐥 계산 중…</span>
-      <span class="badge ci" id="ciBadge">🦻🏻 계산 중…</span>
+      <div class="badge age" id="ageBadge">
+        <span class="bl">🐥 우리 아기</span>
+        <b class="bm" id="ageMain">계산 중…</b>
+        <span class="bs" id="ageSub"></span>
+      </div>
+      <div class="badge ci" id="ciBadge">
+        <span class="bl">🦻🏻 소리들은지</span>
+        <b class="bm" id="ciMain">계산 중…</b>
+        <span class="bs" id="ciSub"></span>
+      </div>
     </div>
     <div class="brief-sep" id="briefSep" aria-hidden="true" hidden></div>
     <div class="sched-wrap" id="schedWrap" hidden>
@@ -1073,16 +1088,23 @@
     var baby = ageAsOf(BABY_BIRTH, base);
 
     var ageEl = $b('ageBadge'), ciEl = $b('ciBadge');
-    if (ageEl) ageEl.textContent = '🐥 ' + baby.months + '개월 ' + baby.days + '일 · 생후 ' + baby.total + '일째';
+    var badgeWrap = ageEl ? ageEl.parentNode : null;
+    if (ageEl) {
+      $b('ageMain').textContent = baby.months + '개월 ' + baby.days + '일';
+      $b('ageSub').textContent = '생후 ' + baby.total + '일째';
+    }
 
-    // 수술일(2025-10-20) 전 날짜면 '소리들은지' 배지는 숨긴다
+    // 수술일(2025-10-20) 전 날짜면 '소리들은지' 카드는 숨기고 남은 카드가 가로를 다 쓴다
     if (ciEl) {
       if (key >= CI_DATE) {
         var ci = ageAsOf(CI_DATE, base);
         ciEl.hidden = false;
-        ciEl.textContent = '🦻🏻 소리들은지 ' + ci.months + '개월 ' + ci.days + '일 · ' + ci.total + '일째';
+        if (badgeWrap) badgeWrap.classList.remove('only-age');
+        $b('ciMain').textContent = ci.months + '개월 ' + ci.days + '일';
+        $b('ciSub').textContent = ci.total + '일째';
       } else {
         ciEl.hidden = true;
+        if (badgeWrap) badgeWrap.classList.add('only-age');
       }
     }
 
