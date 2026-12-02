@@ -327,7 +327,6 @@
   }
   .ev.tt{background:linear-gradient(180deg,#FFF3EC,#FFE7DB);border-left-color:#FF9E80;color:#B4573C}
   .ev.lang{background:linear-gradient(180deg,#F5F2FE,#EBE6FA);border-left-color:#A99BE8;color:#544C92}
-  .ev.care{background:linear-gradient(180deg,#F1FBF4,#E1F4E9);border-left-color:#8ACDA8;color:#4B7C62}
   .ev.holi{background:linear-gradient(180deg,#FFF3F4,#FFE7EB);border-left-color:#F2929F;color:#C25360}
   .ev.more{background:#FBF4EE;border-left-color:#EBD9CB;color:#B39C8D;text-align:center;padding-left:2px}
 
@@ -336,7 +335,6 @@
   .legend .g .sw{width:7px;height:7px;border-radius:2.5px;display:inline-block;flex:0 0 auto}
   .legend .g.tt .sw{background:#FFB79B}
   .legend .g.lang .sw{background:#B7A9EE}
-  .legend .g.care .sw{background:#9AD9B8}
   .legend .g.holi .sw{background:#F6A2AE}
 
   /* ── 식단 탭 안의 2주 / 한 달 전환 ── */
@@ -355,7 +353,6 @@
   .drow{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border-radius:13px;background:#fff;border:1.3px solid #F6E8DC}
   .drow.tt{background:linear-gradient(180deg,#FFF8F4,#FFEFE7);border-color:#FBDCCB}
   .drow.lang{background:linear-gradient(180deg,#F7F5FE,#EEEAFB);border-color:#DCD5F6}
-  .drow.care{background:linear-gradient(180deg,#F3FCF6,#E5F6EC);border-color:#CBEBD8}
   .drow.holi{background:linear-gradient(180deg,#FFF5F6,#FFE9EC);border-color:#F8D3D8}
   .drow .di{flex:0 0 auto;font-size:13px;line-height:1.5}
   .drow .dm{flex:1 1 auto;min-width:0}
@@ -650,7 +647,6 @@
       <div class="legend sched-leg">
         <span class="g tt"><i class="sw" aria-hidden="true"></i>타임트리</span>
         <span class="g lang"><i class="sw" aria-hidden="true"></i>언어청능</span>
-        <span class="g care"><i class="sw" aria-hidden="true"></i>돌봄</span>
         <span class="g holi"><i class="sw" aria-hidden="true"></i>공휴일</span>
       </div>
       <div class="sum" id="sumC">날짜를 탭</div>
@@ -1090,25 +1086,16 @@
   /* ───── 일정 달력 (메인) ───── */
   function calCellHtml(dt, tk){
     var k = keyOf(dt), d = dt.getDate(), wd = dt.getDay();
-    var items = schedulesFor(k);
+    // 달력 칸에는 타임트리·언어청능·공휴일만 (돌봄선생님은 위쪽 '오늘 일정' 배지에만)
+    var items = schedulesForCal(k);
     var cls = 'day';
     if (wd === 0) cls += ' sun';
     if (wd === 6) cls += ' sat';
     if (k === tk) cls += ' today';
     if (items.length) cls += ' has sched';
 
-    // 같은 날 돌봄이 둘(낮·저녁)이어도 칸에는 '돌봄' 한 번만 (자세히 보기에서 둘 다 보임)
-    var cell = [], seenCare = false;
-    items.forEach(function(it){
-      if (it.cls === 'care') {
-        if (seenCare) return;
-        seenCare = true;
-      }
-      cell.push(it);
-    });
-
-    var shown = cell, extra = 0;
-    if (cell.length > 3) { shown = cell.slice(0, 2); extra = cell.length - 2; }
+    var shown = items, extra = 0;
+    if (items.length > 3) { shown = items.slice(0, 2); extra = items.length - 2; }
 
     var aria = (dt.getMonth() + 1) + '월 ' + d + '일 ' + WD[wd] + '요일';
     aria += items.length
@@ -1170,7 +1157,7 @@
   function fillDaySheet(){
     if (!dKey) return;
     var k = dKey, dt = isoToDate(k), today = todayKey();
-    var list = schedulesFor(k);
+    var list = schedulesForCal(k);
     var tEl = $('dTitle'), sEl = $('dSub'), schEl = $('dSched'), mealEl = $('dMeal');
 
     if (tEl) tEl.innerHTML = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일<em>' + WD[dt.getDay()] + '</em>';
@@ -1350,6 +1337,11 @@
   function startMin(t){
     var m = /^(\d{1,2}):(\d{2})/.exec(String(t));
     return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 9999;
+  }
+
+  // 달력·하루 자세히 보기용: 그 날짜의 일정 목록에서 돌봄선생님은 뺀다.
+  function schedulesForCal(key){
+    return schedulesFor(key).filter(function(it){ return it.cls !== 'care'; });
   }
 
   // 그 날짜의 일정 목록 (공휴일 + 타임트리 + 언어청능센터 + 돌봄선생님), 시작 시각 순
