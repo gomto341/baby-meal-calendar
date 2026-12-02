@@ -28,8 +28,8 @@ function svg(v,id){
   s+='<rect x="'+v.bx+'" y="'+v.by+'" width="'+v.bw+'" height="'+v.bh+'" rx="'+v.rx+'" fill="url(#'+id+')" stroke="'+v.stroke+'" stroke-width="'+v.sw+'"/>';
   if(v.door) s+='<rect x="'+(v.bx+0.05)+'" y="'+(v.by+0.05)+'" width="'+(v.bw-0.1)+'" height="'+(v.div-v.by-0.6)+'" rx="'+(v.rx-0.2)+'" fill="#FFFFFF" opacity=".55"/>';
   s+='<path d="M'+v.bx+' '+v.div+'h'+v.bw+'" stroke="'+v.stroke+'" stroke-width="'+v.sw+'"/>';
-  s+='<rect x="'+v.h1[0]+'" y="'+v.h1[1]+'" width="'+v.h1[2]+'" height="'+v.h1[3]+'" rx="'+(v.h1[2]/2)+'" fill="#82B5D2"/>';
-  s+='<rect x="'+v.h2[0]+'" y="'+v.h2[1]+'" width="'+v.h2[2]+'" height="'+v.h2[3]+'" rx="'+(v.h2[2]/2)+'" fill="#82B5D2"/>';
+  s+='<rect x="'+v.h1[0]+'" y="'+v.h1[1]+'" width="'+v.h1[2]+'" height="'+v.h1[3]+'" rx="'+(v.h1[2]/2)+'" fill="'+(v.handle||'#82B5D2')+'"/>';
+  s+='<rect x="'+v.h2[0]+'" y="'+v.h2[1]+'" width="'+v.h2[2]+'" height="'+v.h2[3]+'" rx="'+(v.h2[2]/2)+'" fill="'+(v.handle||'#82B5D2')+'"/>';
   if(v.heart) s+='<path d="'+HEART+'" fill="#FFBAC7" transform="translate('+v.heart[0]+' '+v.heart[1]+') scale('+v.heart[2]+') translate(-12 -12)"/>';
   s+='<path d="M5.25 3.2c.45-.42 1.15-.3 1.4.2" stroke="#FFFFFF" stroke-width=".95" stroke-linecap="round"/>';
   return '<svg viewBox="0 0 16 16" fill="none">'+s+'</svg>';
