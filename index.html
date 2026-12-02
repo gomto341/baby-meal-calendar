@@ -33,6 +33,19 @@
     --dinner-line:#E0D8F6;
     --accent:#FF9E80;
   }
+
+  /* ── 타임트리 라벨 색 ──
+     2026-12-02 timetreeapp.com 달력 설정 > 라벨 관리에서 실측한 값
+     이름(라벨) → --lb 에 타임트리 원색을 그대로, 칩은 파스텔 배경 + 원색 띠 */
+  .l-jin{--lb:#FDD835;--lbar:#E5C000;--lb1:#FFFDEC;--lb2:#FFF4B4;--lbd:#F2DB60;--lt:#776000}
+  .l-yuri{--lb:#F35F8C;--lbar:#F35F8C;--lb1:#FFF3F7;--lb2:#FFDCE7;--lbd:#F7BCCE;--lt:#AB345F}
+  .l-heon{--lb:#47B2F7;--lbar:#47B2F7;--lb1:#EFF9FF;--lb2:#D6EBFF;--lbd:#B4DCF8;--lt:#17679B}
+  .l-together{--lb:#FDC02D;--lbar:#F0A800;--lb1:#FFFAEA;--lb2:#FFEAC8;--lbd:#F7D18C;--lt:#92600A}
+  .l-bday{--lb:#B38BDC;--lbar:#B38BDC;--lb1:#F9F3FF;--lb2:#ECDFFC;--lbd:#DCC7F6;--lt:#66449A}
+  .l-etc{--lb:#3DC2C8;--lbar:#2FB8BE;--lb1:#EEFCFC;--lb2:#D7F5F6;--lbd:#B0E6E9;--lt:#147A80}
+  .l-pay{--lb:#FB7F77;--lbar:#FB7F77;--lb1:#FFF4F2;--lb2:#FFE2DE;--lbd:#F6C4BE;--lt:#B44A42}
+  .l-lang{--lb:#A99BE8;--lbar:#A99BE8;--lb1:#F5F3FE;--lb2:#E7E3FA;--lbd:#D4CCF4;--lt:#4E4790}
+
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
@@ -170,6 +183,9 @@
   .sch.tt{background:linear-gradient(180deg,#FFF7F2,#FFEAE0);border-color:#FBD3C3;color:#B4573C}
   .sch.holi{background:linear-gradient(180deg,#FFF4F5,#FFE8EB);border-color:#F8D3D8;color:#C25360}
   .sch.lang{background:linear-gradient(180deg,#F6F4FE,#EDEAFB);border-color:#DCD5F6;color:#585393}
+  .sch.l-jin,.sch.l-yuri,.sch.l-heon,.sch.l-together,.sch.l-bday,.sch.l-etc,.sch.l-pay{
+    background:linear-gradient(180deg,var(--lb1),var(--lb2));border-color:var(--lbd);color:var(--lt);
+  }
   .sch.todayp .sci{filter:saturate(1.15)}
 
   .tip{
@@ -329,13 +345,23 @@
   .ev.lang{background:linear-gradient(180deg,#F5F2FE,#EBE6FA);border-left-color:#A99BE8;color:#544C92}
   .ev.holi{background:linear-gradient(180deg,#FFF3F4,#FFE7EB);border-left-color:#F2929F;color:#C25360}
   .ev.more{background:#FBF4EE;border-left-color:#EBD9CB;color:#B39C8D;text-align:center;padding-left:2px}
+  .ev.l-jin,.ev.l-yuri,.ev.l-heon,.ev.l-together,.ev.l-bday,.ev.l-etc,.ev.l-pay{
+    background:linear-gradient(180deg,var(--lb1),var(--lb2));border-left-color:var(--lbar);color:var(--lt);
+  }
 
-  .legend.sched-leg{gap:7px;font-size:9.5px;flex-wrap:wrap;row-gap:2px}
-  .legend .g{display:inline-flex;align-items:center;gap:3px;color:#8E7668;white-space:nowrap}
+  .legend.sched-leg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 4px;font-size:9.5px}
+  .legend .g{display:inline-flex;align-items:center;gap:3px;color:#8E7668;white-space:nowrap;min-width:0}
   .legend .g .sw{width:7px;height:7px;border-radius:2.5px;display:inline-block;flex:0 0 auto}
-  .legend .g.tt .sw{background:#FFB79B}
-  .legend .g.lang .sw{background:#B7A9EE}
-  .legend .g.holi .sw{background:#F6A2AE}
+  .legend .g.jin .sw{background:#E5C000}
+  .legend .g.yuri .sw{background:#F35F8C}
+  .legend .g.heon .sw{background:#47B2F7}
+  .legend .g.together .sw{background:#F0A800}
+  .legend .g.bday .sw{background:#B38BDC}
+  .legend .g.etc .sw{background:#2FB8BE}
+  .legend .g.lang .sw{background:#A99BE8}
+  .legend .g.holi .sw{background:#F2929F}
+  .meta.cal-meta{display:block;padding:7px 2px 6px}
+  .meta.cal-meta .legend{width:100%}
 
   /* ── 식단 탭 안의 2주 / 한 달 전환 ── */
   .viewseg{display:flex;background:#FBF2E9;border:1.3px solid #F8E7D9;border-radius:14px;padding:3px;margin:0 1px 7px}
@@ -354,6 +380,19 @@
   .drow.tt{background:linear-gradient(180deg,#FFF8F4,#FFEFE7);border-color:#FBDCCB}
   .drow.lang{background:linear-gradient(180deg,#F7F5FE,#EEEAFB);border-color:#DCD5F6}
   .drow.holi{background:linear-gradient(180deg,#FFF5F6,#FFE9EC);border-color:#F8D3D8}
+  .drow.l-jin,.drow.l-yuri,.drow.l-heon,.drow.l-together,.drow.l-bday,.drow.l-etc,.drow.l-pay{
+    background:linear-gradient(180deg,var(--lb1),var(--lb2));border-color:var(--lbd);
+    box-shadow:inset 3px 0 0 var(--lbar);
+  }
+  .ltag{
+    display:inline-block;font-family:"Jua",sans-serif;font-size:9.5px;line-height:1.15;letter-spacing:-.1px;
+    color:var(--lt);background:#fff;border:1px solid var(--lbd);border-radius:999px;
+    padding:1px 5.5px;margin-right:4px;vertical-align:1px;white-space:nowrap;
+  }
+  .ltag::before{
+    content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+    background:var(--lbar);margin-right:3px;vertical-align:0;
+  }
   .drow .di{flex:0 0 auto;font-size:13px;line-height:1.5}
   .drow .dm{flex:1 1 auto;min-width:0}
   .drow .dl{display:flex;align-items:baseline;gap:6px}
@@ -643,13 +682,17 @@
       <button type="button" class="todaybtn" id="todayC">오늘</button>
     </div>
 
-    <div class="meta">
+    <div class="meta cal-meta">
       <div class="legend sched-leg">
-        <span class="g tt"><i class="sw" aria-hidden="true"></i>타임트리</span>
+        <span class="g jin"><i class="sw" aria-hidden="true"></i>이진개인</span>
+        <span class="g yuri"><i class="sw" aria-hidden="true"></i>유리개인</span>
+        <span class="g heon"><i class="sw" aria-hidden="true"></i>헌성개인</span>
+        <span class="g together"><i class="sw" aria-hidden="true"></i>함께하는일정</span>
+        <span class="g bday"><i class="sw" aria-hidden="true"></i>생일·기념일</span>
+        <span class="g etc"><i class="sw" aria-hidden="true"></i>기타</span>
         <span class="g lang"><i class="sw" aria-hidden="true"></i>언어청능</span>
         <span class="g holi"><i class="sw" aria-hidden="true"></i>공휴일</span>
       </div>
-      <div class="sum" id="sumC">날짜를 탭</div>
     </div>
 
     <div class="wd">
@@ -1110,7 +1153,7 @@
       ((d === 1) ? '<em class="mstart">' + (dt.getMonth() + 1) + '월</em>' : '') +
       '<span class="dnum">' + d + '</span>';
     shown.forEach(function(it){
-      html += '<span class="ev ' + it.cls + '">' + esc(it.short || it.name) + '</span>';
+      html += '<span class="ev ' + it.cls + (it.lc ? ' ' + it.lc : '') + '">' + esc(it.short || it.name) + '</span>';
     });
     if (extra) html += '<span class="ev more">+' + extra + '</span>';
     return html + '</button>';
@@ -1145,11 +1188,17 @@
   var dKey = null;
 
   function dayRowHtml(it){
-    return '<div class="drow ' + it.cls + '">' +
+    var meta = '';
+    if (it.ltag) meta += '<span class="ltag ' + it.lc + '">' + esc(it.ltag) + '</span>';
+    var rest = [];
+    if (it.cal) rest.push(esc(it.cal));
+    if (it.meta) rest.push(esc(it.meta));
+    if (rest.length) meta += rest.join(' · ');
+    return '<div class="drow ' + it.cls + (it.lc ? ' ' + it.lc : '') + '">' +
       '<span class="di" aria-hidden="true">' + it.icon + '</span>' +
       '<div class="dm">' +
         '<div class="dl"><b>' + esc(it.name) + '</b><span class="dtime">' + esc(it.time) + '</span></div>' +
-        (it.meta ? '<span class="dmeta">' + esc(it.meta) + '</span>' : '') +
+        (meta ? '<span class="dmeta">' + meta + '</span>' : '') +
       '</div>' +
     '</div>';
   }
@@ -1249,7 +1298,7 @@
   /* ───── 타임트리 12월 전체 일정 (index.html 내장 폴백 + timetree-events.json) ───── */
   // 같은 JSON이 저장소 timetree-events.json 에도 있다. 불러오면 그쪽을 쓰고,
   // 오프라인·로컬 파일로 열 때는 이 내장 데이터로 바로 보여 준다.
-  var TIMETREE_FALLBACK = {"source":"TimeTree (timetreeapp.com), 계정 pearglass77@gmail.com","read_at":"2026-12-02T10:35:00+09:00","month":"2026-12","calendars":[{"name":"💗요리랑헌덩이랑💗","id":"sSqxQLwUZPuG","event_count_dec":17},{"name":"개인","id":"F5Groxs64UP5","event_count_dec":1}],"note":"두 캘린더 모두 표시(Select all) 상태에서 읽었고, 캘린더별 필터로 소속을 각각 확인했다. 12월 일정은 전부 '종일(all-day)' 일정이며 시간이 지정된 일정은 없다. 크리스마스 이브/성탄절/새해 전날/신정은 이벤트가 아니라 캘린더에 표시되는 공휴일 항목이다(클릭해도 상세가 열리지 않음).","events":[{"date":"2026-12-05","end_date":"2026-12-05","weekday":"토","title":"이헌준 결혼","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"함께하는일정","repeat":null},{"date":"2026-12-06","end_date":"2026-12-06","weekday":"일","title":"도헌이네","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"유리개인","repeat":null},{"date":"2026-12-09","end_date":"2026-12-09","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-10","end_date":"2026-12-10","weekday":"목","title":"곗돈","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"기타","repeat":"매월 10일"},{"date":"2026-12-11","end_date":"2026-12-11","weekday":"금","title":"언치10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 금요일"},{"date":"2026-12-11","end_date":"2026-12-11","weekday":"금","title":"청년통장지급일","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"기타","repeat":null},{"date":"2026-12-14","end_date":"2026-12-14","weekday":"월","title":"고진희생신","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"생일,기념일","repeat":"매년"},{"date":"2026-12-16","end_date":"2026-12-16","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-18","end_date":"2026-12-18","weekday":"금","title":"언치10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 금요일"},{"date":"2026-12-18","end_date":"2026-12-18","weekday":"금","title":"쌤휴가","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":null},{"date":"2026-12-18","end_date":"2026-12-18","weekday":"금","title":"유리회식","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"유리개인","repeat":null},{"date":"2026-12-21","end_date":"2026-12-21","weekday":"월","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":null},{"date":"2026-12-23","end_date":"2026-12-23","weekday":"수","title":"세루니생일","all_day":true,"start_time":null,"end_time":null,"calendar":"개인","label":"생일,기념일","repeat":"매년"},{"date":"2026-12-23","end_date":"2026-12-23","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-25","end_date":"2026-12-25","weekday":"금","title":"현카결제일","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"기타","repeat":"매월 25일"},{"date":"2026-12-28","end_date":"2026-12-28","weekday":"월","title":"율엄마생신","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"생일,기념일","repeat":"음력 11.20 반복(상세 표기 기준일 2024-01-01 = 음력 11.20)"},{"date":"2026-12-30","end_date":"2026-12-30","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-31","end_date":"2026-12-31","weekday":"목","title":"쌤휴가","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":null}],"holiday_markers":[{"date":"2026-12-24","weekday":"목","title":"크리스마스 이브"},{"date":"2026-12-25","weekday":"금","title":"성탄절"},{"date":"2026-12-31","weekday":"목","title":"새해 전날"},{"date":"2027-01-01","weekday":"금","title":"신정","note":"12월 달력 마지막 줄에 함께 보이는 1월 1일"}]};
+  var TIMETREE_FALLBACK = {"source":"TimeTree (timetreeapp.com), 계정 pearglass77@gmail.com","read_at":"2026-12-02T10:35:00+09:00","month":"2026-12","calendars":[{"name":"💗요리랑헌덩이랑💗","id":"sSqxQLwUZPuG","event_count_dec":17},{"name":"개인","id":"F5Groxs64UP5","event_count_dec":1}],"note":"두 캘린더 모두 표시(Select all) 상태에서 읽었고, 캘린더별 필터로 소속을 각각 확인했다. 12월 일정은 전부 '종일(all-day)' 일정이며 시간이 지정된 일정은 없다. 크리스마스 이브/성탄절/새해 전날/신정은 이벤트가 아니라 캘린더에 표시되는 공휴일 항목이다(클릭해도 상세가 열리지 않음).","label_colors":{"read_at":"2026-12-02T10:54:00+09:00","source":"timetreeapp.com > 💗요리랑헌덩이랑💗 > 달력 설정(Calendar Settings) > 라벨 관리(Event Label Management)의 색상 선택기 값을 읽고, 달력 칸 이벤트 칩의 background-color로 교차 확인","labels":[{"name":"함께하는일정","hex":"#FDC02D","time_tree_name":"Bright orange","events_dec":1},{"name":"헌성개인","hex":"#47B2F7","time_tree_name":"Deep sky blue","events_dec":0},{"name":"유리개인","hex":"#F35F8C","time_tree_name":"French rose","events_dec":2},{"name":"이진개인","hex":"#FDD835","time_tree_name":"Yellow","events_dec":9},{"name":"생일,기념일","hex":"#B38BDC","time_tree_name":"Soft violet","events_dec":3},{"name":"기타","hex":"#3DC2C8","time_tree_name":"Modern cyan","events_dec":3},{"name":"월급날","hex":"#FB7F77","time_tree_name":"Coral pink","events_dec":0}],"unused_labels":[{"name":null,"hex":"#212121","time_tree_name":"Midnight black"},{"name":null,"hex":"#E73B3B","time_tree_name":"Apple red"},{"name":"기타","hex":"#948078","time_tree_name":"Pastel brown"}],"notes":["개인 캘린더의 '생일,기념일' 라벨도 같은 #B38BDC로 보인다(12/23 세루니생일 칩으로 확인).","이진개인 #FDD835(노랑)와 함께하는일정 #FDC02D(앰버)는 타임트리 원색이 서로 비슷해, 대시보드에서는 왼쪽 띠를 조금 더 진하게(이진 #E5C000 / 함께 #F0A800) 써서 구분했다.","공휴일 항목(크리스마스 이브·성탄절·새해 전날·신정)은 타임트리에서는 회색(#8F8F8F) 칩으로 나오지만 대시보드에서는 공휴일 전용 분홍(#F2929F)을 그대로 쓴다."]},"events":[{"date":"2026-12-05","end_date":"2026-12-05","weekday":"토","title":"이헌준 결혼","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"함께하는일정","repeat":null},{"date":"2026-12-06","end_date":"2026-12-06","weekday":"일","title":"도헌이네","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"유리개인","repeat":null},{"date":"2026-12-09","end_date":"2026-12-09","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-10","end_date":"2026-12-10","weekday":"목","title":"곗돈","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"기타","repeat":"매월 10일"},{"date":"2026-12-11","end_date":"2026-12-11","weekday":"금","title":"언치10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 금요일"},{"date":"2026-12-11","end_date":"2026-12-11","weekday":"금","title":"청년통장지급일","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"기타","repeat":null},{"date":"2026-12-14","end_date":"2026-12-14","weekday":"월","title":"고진희생신","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"생일,기념일","repeat":"매년"},{"date":"2026-12-16","end_date":"2026-12-16","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-18","end_date":"2026-12-18","weekday":"금","title":"언치10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 금요일"},{"date":"2026-12-18","end_date":"2026-12-18","weekday":"금","title":"쌤휴가","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":null},{"date":"2026-12-18","end_date":"2026-12-18","weekday":"금","title":"유리회식","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"유리개인","repeat":null},{"date":"2026-12-21","end_date":"2026-12-21","weekday":"월","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":null},{"date":"2026-12-23","end_date":"2026-12-23","weekday":"수","title":"세루니생일","all_day":true,"start_time":null,"end_time":null,"calendar":"개인","label":"생일,기념일","repeat":"매년"},{"date":"2026-12-23","end_date":"2026-12-23","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-25","end_date":"2026-12-25","weekday":"금","title":"현카결제일","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"기타","repeat":"매월 25일"},{"date":"2026-12-28","end_date":"2026-12-28","weekday":"월","title":"율엄마생신","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"생일,기념일","repeat":"음력 11.20 반복(상세 표기 기준일 2024-01-01 = 음력 11.20)"},{"date":"2026-12-30","end_date":"2026-12-30","weekday":"수","title":"언치 10시","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":"매주 수요일"},{"date":"2026-12-31","end_date":"2026-12-31","weekday":"목","title":"쌤휴가","all_day":true,"start_time":null,"end_time":null,"calendar":"💗요리랑헌덩이랑💗","label":"이진개인","repeat":null}],"holiday_markers":[{"date":"2026-12-24","weekday":"목","title":"크리스마스 이브"},{"date":"2026-12-25","weekday":"금","title":"성탄절"},{"date":"2026-12-31","weekday":"목","title":"새해 전날"},{"date":"2027-01-01","weekday":"금","title":"신정","note":"12월 달력 마지막 줄에 함께 보이는 1월 1일"}]};
   var TIMETREE = TIMETREE_FALLBACK;
   var TT_BY_DATE = null;      // 'YYYY-MM-DD' -> [이벤트]
   var TT_HOLI = {};           // 'YYYY-MM-DD' -> 공휴일 이름
@@ -1259,6 +1308,21 @@
 
   function normTitle(s){ return String(s == null ? '' : s).replace(/\s+/g, ''); }
   function isLangDow(wd){ return wd === 3 || wd === 5; }   // 수·금
+
+  // 타임트리 라벨 → 칩 색 클래스 (색은 CSS의 .l-* 팔레트, 원색은 라벨 관리에서 실측)
+  var LABEL_CLASS = {
+    '이진개인': 'l-jin', '유리개인': 'l-yuri', '헌성개인': 'l-heon',
+    '함께하는일정': 'l-together', '생일,기념일': 'l-bday', '기타': 'l-etc', '월급날': 'l-pay'
+  };
+  function labelClass(l){
+    var s = String(l == null ? '' : l).replace(/\s+/g, '');
+    if (!s) return '';
+    if (LABEL_CLASS[s]) return LABEL_CLASS[s];
+    if (s.indexOf('생일') >= 0 || s.indexOf('기념일') >= 0) return 'l-bday';
+    if (s.indexOf('월급') >= 0) return 'l-pay';
+    if (s.indexOf('함께') >= 0) return 'l-together';
+    return 'l-etc';
+  }
 
   // 타임트리 JSON을 날짜별로 펼쳐 둔다.
   function buildTT(){
@@ -1272,14 +1336,12 @@
       counts[mk] = (counts[mk] || 0) + 1;
       // 수·금 10:00 언어청능센터와 겹치는 '언치 10시'는 한 번만 보여 준다
       if (isLangDow(isoToDate(k).getDay()) && normTitle(ev.title) === '언치10시') return;
-      var meta = [];
-      if (ev.calendar) meta.push(ev.calendar);
-      if (ev.label) meta.push(ev.label);
       if (!byDate[k]) byDate[k] = [];
       byDate[k].push({
         cls: 'tt', icon: '💗', time: '종일', sortMin: -1,
         name: ev.title || '일정', short: ev.title || '일정',
-        meta: meta.join(' · '), cal: ev.calendar || '', label: ev.label || ''
+        meta: '', cal: ev.calendar || '', label: ev.label || '',
+        lc: labelClass(ev.label), ltag: ev.label || ''
       });
     });
 
@@ -1370,8 +1432,8 @@
   function scheduleHtml(list){
     var html = [];
     list.forEach(function(it){
-      html.push('<span class="sch ' + it.cls + '" title="' +
-        esc((it.meta ? it.meta + ' · ' : '') + it.time + ' ' + it.name) + '">' +
+      html.push('<span class="sch ' + it.cls + (it.lc ? ' ' + it.lc : '') + '" title="' +
+        esc((it.label ? '[' + it.label + '] ' : '') + (it.meta ? it.meta + ' · ' : '') + it.time + ' ' + it.name) + '">' +
         '<span class="sci" aria-hidden="true">' + it.icon + '</span>' +
         '<b>' + esc(it.time) + '</b>' +
         '<span>' + esc(it.name) + '</span>' +

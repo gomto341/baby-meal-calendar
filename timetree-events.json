@@ -7,6 +7,29 @@
     { "name": "개인", "id": "F5Groxs64UP5", "event_count_dec": 1 }
   ],
   "note": "두 캘린더 모두 표시(Select all) 상태에서 읽었고, 캘린더별 필터로 소속을 각각 확인했다. 12월 일정은 전부 '종일(all-day)' 일정이며 시간이 지정된 일정은 없다. 크리스마스 이브/성탄절/새해 전날/신정은 이벤트가 아니라 캘린더에 표시되는 공휴일 항목이다(클릭해도 상세가 열리지 않음).",
+  "label_colors": {
+    "read_at": "2026-12-02T10:54:00+09:00",
+    "source": "timetreeapp.com > 💗요리랑헌덩이랑💗 > 달력 설정(Calendar Settings) > 라벨 관리(Event Label Management)의 색상 선택기 값을 읽고, 달력 칸 이벤트 칩의 background-color로 교차 확인",
+    "labels": [
+      { "name": "함께하는일정", "hex": "#FDC02D", "time_tree_name": "Bright orange", "events_dec": 1 },
+      { "name": "헌성개인", "hex": "#47B2F7", "time_tree_name": "Deep sky blue", "events_dec": 0 },
+      { "name": "유리개인", "hex": "#F35F8C", "time_tree_name": "French rose", "events_dec": 2 },
+      { "name": "이진개인", "hex": "#FDD835", "time_tree_name": "Yellow", "events_dec": 9 },
+      { "name": "생일,기념일", "hex": "#B38BDC", "time_tree_name": "Soft violet", "events_dec": 3 },
+      { "name": "기타", "hex": "#3DC2C8", "time_tree_name": "Modern cyan", "events_dec": 3 },
+      { "name": "월급날", "hex": "#FB7F77", "time_tree_name": "Coral pink", "events_dec": 0 }
+    ],
+    "unused_labels": [
+      { "name": null, "hex": "#212121", "time_tree_name": "Midnight black" },
+      { "name": null, "hex": "#E73B3B", "time_tree_name": "Apple red" },
+      { "name": "기타", "hex": "#948078", "time_tree_name": "Pastel brown" }
+    ],
+    "notes": [
+      "개인 캘린더의 '생일,기념일' 라벨도 같은 #B38BDC로 보인다(12/23 세루니생일 칩으로 확인).",
+      "이진개인 #FDD835(노랑)와 함께하는일정 #FDC02D(앰버)는 타임트리 원색이 서로 비슷해, 대시보드에서는 왼쪽 띠를 조금 더 진하게(이진 #E5C000 / 함께 #F0A800) 써서 구분했다.",
+      "공휴일 항목(크리스마스 이브·성탄절·새해 전날·신정)은 타임트리에서는 회색(#8F8F8F) 칩으로 나오지만 대시보드에서는 공휴일 전용 분홍(#F2929F)을 그대로 쓴다."
+    ]
+  },
   "events": [
     { "date": "2026-12-05", "end_date": "2026-12-05", "weekday": "토", "title": "이헌준 결혼", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "함께하는일정", "repeat": null },
     { "date": "2026-12-06", "end_date": "2026-12-06", "weekday": "일", "title": "도헌이네", "all_day": true, "start_time": null, "end_time": null, "calendar": "💗요리랑헌덩이랑💗", "label": "유리개인", "repeat": null },
