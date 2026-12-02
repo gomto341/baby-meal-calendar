@@ -3,15 +3,17 @@
 <title>390 촬영용</title>
 <style>html,body{margin:0;background:#fff}iframe{width:390px;height:844px;border:0;display:block}</style>
 </head><body>
-<iframe id="f" src="../index.html"></iframe>
+<iframe id="f"></iframe>
 <script>
 var q = new URLSearchParams(location.search);
-document.getElementById('f').addEventListener('load', function(){
-  var w = this.contentWindow, d = this.contentDocument;
+var f = document.getElementById('f');
+f.addEventListener('load', function(){
+  var w = f.contentWindow, d = f.contentDocument;
   var tab = q.get('tab');
   if (tab) { var b = d.getElementById(tab === 'stock' ? 'tabStock' : tab === 'meals' ? 'tabMeals' : 'tabCal'); if (b) b.click(); }
   var y = q.get('scroll');
   if (y) w.scrollTo(0, parseInt(y, 10));
 });
+f.src = '../index.html?v=' + Date.now();
 </script>
 </body></html>
