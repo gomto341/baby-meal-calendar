@@ -468,6 +468,131 @@
   .sitem .sqty .n{min-width:13px;text-align:center;font-family:"Jua",sans-serif;font-size:11.5px;color:#584A42}
   .stock-note{font-size:10px;color:#C2B2A8;padding:7px 5px 0;line-height:1.4}
 
+  /* ── 오른쪽 상단 · 오늘의 세상 이슈 버튼 ── */
+  .hright{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:-4px;margin-right:1px}
+  .newsbtn{
+    display:inline-flex;align-items:center;gap:3px;
+    border:1.3px solid #DCD2F6;border-radius:999px;
+    background:linear-gradient(180deg,#FCFAFF,#F0EBFD);
+    color:#6A5B9C;font-family:"Jua",sans-serif;font-size:10.5px;letter-spacing:-.3px;
+    padding:4px 8px 5px;cursor:pointer;white-space:nowrap;
+    box-shadow:0 3px 8px -4px rgba(150,130,210,.65),0 1px 0 #fff inset;
+  }
+  .newsbtn .nbi{font-size:10px;line-height:1;transform:translateY(-.5px)}
+  .newsbtn .ndot{width:4.5px;height:4.5px;border-radius:50%;background:#FF9BA5;box-shadow:0 0 0 2px rgba(255,155,165,.22)}
+  .newsbtn:active{transform:scale(.95);background:#E9E1FB}
+  .hright .cloud{margin-top:0;margin-right:0;width:66px;height:52px}
+
+  /* ── 오늘의 세상 이슈 (전체 화면) ── */
+  .newspage{
+    position:fixed;inset:0;z-index:70;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:
+      radial-gradient(150px 110px at 2% -2%, #FFE9DC 0%, rgba(255,233,220,0) 70%),
+      radial-gradient(150px 110px at 100% 0%, #ECE6FC 0%, rgba(236,230,252,0) 70%),
+      radial-gradient(170px 120px at 50% 104%, #E6F6EE 0%, rgba(230,246,238,0) 72%),
+      var(--cream);
+    opacity:0;transform:translateY(14px);pointer-events:none;
+    transition:opacity .22s ease,transform .26s cubic-bezier(.2,.85,.2,1);
+  }
+  .newspage.on{opacity:1;transform:none;pointer-events:auto}
+  .newspage[hidden]{display:none}
+  .newspage::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(214,175,152,.20) 1.1px, transparent 1.5px);
+    background-size:15px 15px;opacity:.5;
+  }
+  .np-wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 13px 26px;padding-bottom:max(26px,env(safe-area-inset-bottom))}
+  .np-top{
+    position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 0 8px;
+    background:linear-gradient(180deg,rgba(255,249,243,.98) 55%,rgba(255,249,243,0));
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  }
+  .np-back{
+    display:inline-flex;align-items:center;gap:4px;
+    border:1.3px solid #FFDCC9;border-radius:999px;background:#fff;
+    color:#C4685A;font-family:"Jua",sans-serif;font-size:12px;letter-spacing:-.2px;
+    padding:6px 12px 7px;cursor:pointer;box-shadow:0 2px 6px -3px rgba(200,150,130,.55);
+  }
+  .np-back .ar{font-size:13px;line-height:1;margin-top:-1px}
+  .np-back:active{background:#FFF1E8}
+  .np-asof{font-size:9.5px;color:#BBA79B;letter-spacing:-.1px;text-align:right;line-height:1.3}
+
+  .np-hero{
+    position:relative;margin:2px 0 11px;padding:15px 15px 13px;border-radius:24px;
+    background:linear-gradient(165deg,#FFFDFA 0%,#FFF4EC 58%,#F7F0FD 100%);
+    border:1.6px solid #FFE2D1;
+    box-shadow:0 10px 24px -10px rgba(221,164,138,.5), 0 2px 0 #fff inset;
+    overflow:hidden;
+  }
+  .np-hero::after{content:"";position:absolute;inset:5px;border-radius:19px;border:1.2px dashed rgba(255,199,175,.5);pointer-events:none}
+  .np-kicker{font-family:"Jua",sans-serif;font-size:9px;letter-spacing:1.8px;color:#C9A9B7}
+  .np-hero h2{
+    position:relative;margin:3px 0 0;font-family:"Jua",sans-serif;font-weight:400;
+    font-size:22px;line-height:1.15;letter-spacing:-.6px;color:#4B3630;
+    display:flex;align-items:center;gap:6px;
+  }
+  .np-hero h2 .em{font-size:18px;transform:translateY(-1px)}
+  .np-date{margin:7px 0 0;font-family:"Jua",sans-serif;font-size:12.5px;color:#B26A55;letter-spacing:-.2px}
+  .np-sub{margin:3px 0 0;font-size:10.5px;color:#A99086;letter-spacing:-.1px}
+
+  .np-filters{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 9px;scrollbar-width:none}
+  .np-filters::-webkit-scrollbar{display:none}
+  .npf{
+    flex:0 0 auto;border:1.2px solid #F4E2D3;background:#FFFDFB;color:#8C7468;
+    font-family:"Jua",sans-serif;font-size:11.5px;letter-spacing:-.2px;
+    padding:6px 11px 7px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .npf.on{background:#fff;border-color:#FFCDB9;color:#C2674F;box-shadow:0 2px 7px -3px rgba(200,150,130,.6)}
+  .npf:active{transform:scale(.96)}
+
+  .ncard{
+    --c:#C2674F;--cbg:#FFF3EC;--cbd:#FFD9C8;
+    position:relative;margin:0 0 9px;padding:11px 12px 10px;border-radius:19px;
+    background:#fff;border:1.4px solid var(--cbd);
+    box-shadow:0 6px 16px -10px rgba(180,140,120,.55);
+  }
+  .ncard.c-kr{--c:#C2674F;--cbg:#FFF3EC;--cbd:#FFD9C8}
+  .ncard.c-eco{--c:#2F7A56;--cbg:#EDF9F2;--cbd:#C9EBDA}
+  .ncard.c-world{--c:#5A4E93;--cbg:#F2EEFD;--cbd:#DED4F9}
+  .ncard.c-it{--c:#1E6C8C;--cbg:#EBF7FD;--cbd:#CBE7F8}
+  .ncard.c-soc{--c:#8A6205;--cbg:#FFF7E2;--cbd:#F6E2B3}
+  .nc-top{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+  .nc-cat{
+    font-family:"Jua",sans-serif;font-size:10.5px;letter-spacing:-.1px;color:var(--c);
+    background:var(--cbg);border:1px solid var(--cbd);border-radius:999px;padding:2px 8px 3px;
+  }
+  .nc-time{margin-left:auto;font-size:9.5px;color:#C4B4AA;letter-spacing:-.1px}
+  .nc-title{margin:0;font-family:"Jua",sans-serif;font-weight:400;font-size:14.5px;line-height:1.36;letter-spacing:-.4px;color:#463129;word-break:keep-all}
+  .nc-sum{margin:5px 0 0;font-size:11.8px;line-height:1.56;color:#6E5A50;letter-spacing:-.15px;word-break:keep-all}
+  .nc-note{
+    margin:7px 0 0;padding:6px 9px 7px;border-radius:11px;
+    background:#FFF8EE;border:1px dashed #F3D9B6;
+    font-size:10.8px;line-height:1.46;color:#A2603A;letter-spacing:-.15px;word-break:keep-all;
+  }
+  .nc-note b{font-family:"Jua",sans-serif;font-weight:400;color:#B4573C}
+  .nc-foot{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:7px;border-top:1px dashed #F3E4D8}
+  .nc-src{font-size:9.8px;color:#B29C90}
+  .nc-link{
+    margin-left:auto;display:inline-flex;align-items:center;gap:2px;
+    font-family:"Jua",sans-serif;font-size:10.8px;letter-spacing:-.2px;color:var(--c);text-decoration:none;
+    border:1px solid var(--cbd);background:var(--cbg);border-radius:999px;padding:3px 9px 4px;
+  }
+  .nc-link:active{opacity:.65}
+  .np-empty{margin:6px 0 0;padding:22px 12px;text-align:center;font-size:11.5px;color:#B29C90;border:1.3px dashed #F0DCCB;border-radius:18px;background:rgba(255,255,255,.55)}
+  .np-foot{
+    margin:14px 1px 0;padding:10px 12px;border-radius:16px;
+    background:rgba(255,255,255,.62);border:1.2px dashed #F0DCCB;
+    font-size:10.2px;line-height:1.6;color:#A99086;letter-spacing:-.1px;
+  }
+  .np-foot b{font-family:"Jua",sans-serif;font-weight:400;color:#8C6A5E}
+  @media (max-width:360px){
+    .newsbtn{font-size:10px;padding:3px 7px 4px}
+    .hright .cloud{width:58px;height:46px}
+    .np-hero h2{font-size:20px}
+    .nc-sum{font-size:11.2px}
+  }
+
   /* ── footer ── */
   .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 5px 0;font-size:10px;color:#BEAA9E}
   .foot .btns{display:flex;gap:6px;flex:0 0 auto}
@@ -602,6 +727,10 @@
       <h1 class="title"><span class="hh" aria-hidden="true">♡</span>우리 아기 대시보드</h1>
       <p class="hsub"><span class="dot" aria-hidden="true"></span><span id="headSub">오늘도 사랑스럽게</span></p>
     </div>
+    <div class="hright">
+    <button type="button" class="newsbtn" id="newsBtn" aria-haspopup="dialog" aria-controls="newsPage">
+      <span class="nbi" aria-hidden="true">📰</span><span>세상 이슈</span><span class="ndot" aria-hidden="true"></span>
+    </button>
     <svg class="cloud" width="78" height="61" viewBox="0 0 82 64" fill="none" aria-hidden="true">
       <path d="M63 3.5l1.5 4.2 4.2 1.5-4.2 1.5L63 14.9l-1.5-4.2L57.3 9.2l4.2-1.5z" fill="#FFD9A3"/>
       <path d="M75.5 24l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z" fill="#DCD3F7"/>
@@ -616,6 +745,7 @@
       <ellipse cx="44.2" cy="43.4" rx="2.4" ry="1.7" fill="#FFB8B6" opacity=".75"/>
       <path d="M51.6 30.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#FFE0A6"/>
     </svg>
+    </div>
   </div>
 
   <section class="brief" id="brief">
@@ -775,6 +905,29 @@
     <div class="btns">
       <button type="button" id="exportBtn">내보내기</button>
       <button type="button" id="importBtn">가져오기</button>
+    </div>
+  </div>
+</div>
+
+<div class="newspage" id="newsPage" role="dialog" aria-modal="true" aria-labelledby="newsTitle" hidden>
+  <div class="np-wrap">
+    <div class="np-top">
+      <button type="button" class="np-back" id="newsBack"><span class="ar" aria-hidden="true">‹</span>돌아가기</button>
+      <div class="np-asof" id="newsAsOf">오늘 기준</div>
+    </div>
+
+    <div class="np-hero">
+      <div class="np-kicker">TODAY'S WORLD</div>
+      <h2 id="newsTitle"><span class="em" aria-hidden="true">📰</span>오늘의 세상 이슈</h2>
+      <p class="np-date" id="newsDate">2026년 12월 2일 수요일</p>
+      <p class="np-sub" id="newsSub">오늘 아침 주요 뉴스를 모았어요</p>
+    </div>
+
+    <div class="np-filters" id="newsFilters" role="group" aria-label="분야 선택"></div>
+    <div class="np-list" id="newsList"></div>
+
+    <div class="np-foot" id="newsFoot">
+      <b>한 줄 안내</b> · 뉴스는 수집한 시각 기준이에요. 자세한 내용과 이후 진전은 각 기사 원문에서 확인해 주세요.
     </div>
   </div>
 </div>
@@ -2176,6 +2329,194 @@
     reader.readAsText(file, 'utf-8');
   });
 
+  /* ───── 오늘의 세상 이슈 (world-issues.json) ───── */
+  var NEWS_FALLBACK = {
+    "updated_at": "2026-12-02T13:58:00+09:00",
+    "date": "2026-12-02",
+    "label": "2026년 12월 2일 수요일",
+    "as_of": "12/2 13:58",
+    "items": [
+      {
+        "cat": "국내",
+        "title": "여야, 2027년 예산 825조 전격 합의…오늘 저녁 6시 본회의",
+        "summary": "법정 시한인 오늘(2일) 오전, 여야 원내대표가 극적으로 합의했다. 6조2천억 원을 줄이고 10조3천억 원을 늘려 정부안(820조9천억 원)보다 4조1천억 원 많은 825조 원 규모다. 순증 재원은 추가 국채 없이 미래대응기금에서 충당하고, 오후 6시 본회의에서 처리한다.",
+        "note": "0~2세 영유아 보육료 인상과 3~5세 어린이집 급식비, 지방재정 15조8천억 원 지원이 합의문에 담겼어요.",
+        "source": "연합뉴스",
+        "time": "09:51",
+        "url": "https://www.yna.co.kr/view/AKR20261202057000001"
+      },
+      {
+        "cat": "경제",
+        "title": "11월 물가 2.7%↑…김장철 채소값 뚝, 밥상물가 5년 만에 최대 하락",
+        "summary": "11월 소비자물가가 1년 전보다 2.7% 올라 3개월 연속 2%대 중후반 흐름을 이었다. 석유류 11.1%, 가공식품 3.2% 오름세가 이어졌지만 채소류가 13.4%, 농산물이 8.3% 떨어지면서 밥상 물가는 5년 1개월 만에 가장 큰 폭으로 내렸다. 근원물가는 2.9%로 오히려 더 높아졌다.",
+        "note": "김장철 채소값이 크게 내린 달이에요. 다만 외식·가공식품 값은 계속 오르는 중.",
+        "source": "연합뉴스",
+        "time": "10:06",
+        "url": "https://www.yna.co.kr/view/AKR20261202023752002"
+      },
+      {
+        "cat": "세계",
+        "title": "김정은·시진핑 회담에 '비핵화' 실종…中, 北 핵보유 묵인 논란",
+        "summary": "1일 베이징 인민대회당 회담에서 두 정상은 '각자의 전략적 이익'을 함께 지키겠다고 밝혔지만, 한반도 비핵화와 북핵 문제는 언급하지 않았다. 중국이 북한의 핵보유를 사실상 용인하는 신호라는 해석과 함께 전작권 전환 논의에도 변수가 될 수 있다는 관측이 나온다.",
+        "source": "연합뉴스",
+        "time": "11:17",
+        "url": "https://www.yna.co.kr/view/AKR20261202081300504"
+      },
+      {
+        "cat": "세계",
+        "title": "'투자의 달인' 워런 버핏 별세…향년 96세",
+        "summary": "버크셔해서웨이가 1일(현지시간) 버핏 명예회장의 별세를 알렸다. 1965년 경영권을 잡은 뒤 가치투자로 누적 수익률 610만%를 기록했고, 생전 재산의 99%를 사회에 환원하겠다고 약속해 720억 달러를 기부했다.",
+        "source": "연합뉴스",
+        "time": "09:51",
+        "url": "https://www.yna.co.kr/view/AKR20261202028653009"
+      },
+      {
+        "cat": "IT",
+        "title": "젠슨 황, 12시간 청문회서 \"앨리스 황이 스파이라 믿지 않아\"",
+        "summary": "엔비디아 반도체의 대중 유출 의혹을 다룬 미 하원 비공개 청문회에 출석한 젠슨 황 CEO가 불륜 상대인 앨리스 황에게 민감 정보를 주지 않았다고 밝혔다. 공화당 의원들은 '모른다'는 답변만 반복했다고 비판했고, 3일에는 상원 은행위 공개 청문회가 예정돼 있다.",
+        "source": "BBC 코리아",
+        "time": "12:35",
+        "url": "https://www.bbc.com/korean/articles/cr7823n5d479o"
+      },
+      {
+        "cat": "사회",
+        "title": "교육부, 학교 방문예약 의무화 추진…외부인 금속탐지기 검사",
+        "summary": "세종 중학교 교직원 흉기 피습 사건을 계기로 교육부가 연내 전국 학교 출입관리 전수조사에 나선다. 예약 없는 외부인 출입을 제한하는 방문예약제 의무화, 외부인 금속탐지기 검사, 학교보안관 전 학교 배치, 경찰 직통 비상벨 확충을 추진한다.",
+        "source": "뉴스핌",
+        "time": "11:56",
+        "url": "https://www.newspim.com/news/view/20261202000679"
+      }
+    ]
+  };
+
+  var newsData = NEWS_FALLBACK;
+  var newsCat = '전체';
+  var NEWS_CAT_CLASS = { '국내': 'c-kr', '경제': 'c-eco', '세계': 'c-world', 'IT': 'c-it', '사회': 'c-soc' };
+
+  function newsItems(){
+    var arr = (newsData && Array.isArray(newsData.items)) ? newsData.items : [];
+    return arr.filter(function(it){ return it && it.title && it.url; });
+  }
+
+  function renderNewsList(){
+    var list = $('newsList');
+    if (!list) return;
+    list.innerHTML = '';
+    var items = newsItems().filter(function(it){ return newsCat === '전체' || it.cat === newsCat; });
+    if (!items.length) {
+      var empty = document.createElement('div');
+      empty.className = 'np-empty';
+      empty.textContent = '이 분야의 소식은 아직 없어요.';
+      list.appendChild(empty);
+      return;
+    }
+    items.forEach(function(it){
+      var card = document.createElement('article');
+      card.className = 'ncard ' + (NEWS_CAT_CLASS[it.cat] || 'c-kr');
+
+      var top = document.createElement('div'); top.className = 'nc-top';
+      var cat = document.createElement('span'); cat.className = 'nc-cat'; cat.textContent = it.cat || '소식';
+      top.appendChild(cat);
+      if (it.time) {
+        var tm = document.createElement('span'); tm.className = 'nc-time'; tm.textContent = it.time;
+        top.appendChild(tm);
+      }
+      card.appendChild(top);
+
+      var h = document.createElement('h3'); h.className = 'nc-title'; h.textContent = it.title;
+      card.appendChild(h);
+
+      if (it.summary) {
+        var p = document.createElement('p'); p.className = 'nc-sum'; p.textContent = it.summary;
+        card.appendChild(p);
+      }
+      if (it.note) {
+        var n = document.createElement('p'); n.className = 'nc-note';
+        var nb = document.createElement('b'); nb.textContent = '🍼 우리 집 살림엔 · ';
+        n.appendChild(nb);
+        n.appendChild(document.createTextNode(it.note));
+        card.appendChild(n);
+      }
+
+      var foot = document.createElement('div'); foot.className = 'nc-foot';
+      var src = document.createElement('span'); src.className = 'nc-src'; src.textContent = it.source || '';
+      foot.appendChild(src);
+      var a = document.createElement('a');
+      a.className = 'nc-link';
+      a.href = it.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = '원문 보기 ↗';
+      foot.appendChild(a);
+      card.appendChild(foot);
+
+      list.appendChild(card);
+    });
+  }
+
+  function renderNews(){
+    var d = newsData || {};
+    var items = newsItems();
+    if ($('newsDate')) $('newsDate').textContent = d.label || '오늘';
+    if ($('newsSub')) $('newsSub').textContent = '주요 뉴스 ' + items.length + '건 · ' + (d.as_of || '방금') + ' 기준';
+    if ($('newsAsOf')) $('newsAsOf').textContent = d.as_of ? ('업데이트 ' + d.as_of) : '오늘 기준';
+
+    var f = $('newsFilters');
+    if (f) {
+      f.innerHTML = '';
+      var cats = ['전체'];
+      items.forEach(function(it){ if (it.cat && cats.indexOf(it.cat) < 0) cats.push(it.cat); });
+      if (newsCat !== '전체' && cats.indexOf(newsCat) < 0) newsCat = '전체';
+      cats.forEach(function(c){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'npf' + (c === newsCat ? ' on' : '');
+        b.textContent = c;
+        b.addEventListener('click', function(){ newsCat = c; renderNews(); });
+        f.appendChild(b);
+      });
+    }
+    renderNewsList();
+  }
+
+  function openNews(){
+    var page = $('newsPage');
+    if (!page) return;
+    renderNews();
+    page.hidden = false;
+    page.scrollTop = 0;
+    requestAnimationFrame(function(){ page.classList.add('on'); });
+    document.body.classList.add('lock');
+  }
+
+  function closeNews(){
+    var page = $('newsPage');
+    if (!page) return;
+    page.classList.remove('on');
+    document.body.classList.remove('lock');
+    setTimeout(function(){ page.hidden = true; }, 240);
+    var btn = $('newsBtn');
+    if (btn) { try { btn.focus({ preventScroll: true }); } catch(e) { btn.focus(); } }
+  }
+
+  function loadNews(){
+    if (typeof fetch !== 'function') return;
+    fetch('./world-issues.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(d){
+        if (!d || !Array.isArray(d.items) || !d.items.length) return;
+        newsData = d;
+        if ($('newsPage') && !$('newsPage').hidden) renderNews();
+      })
+      .catch(function(){ /* 내장 폴백 유지 */ });
+  }
+
+  if ($('newsBtn')) $('newsBtn').addEventListener('click', openNews);
+  if ($('newsBack')) $('newsBack').addEventListener('click', closeNews);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && $('newsPage') && !$('newsPage').hidden) closeNews();
+  });
+
   /* ───── 타임트리 JSON 불러오기 (없으면 내장 폴백 유지) ───── */
   function loadTimetree(){
     if (typeof fetch !== 'function') return;
@@ -2204,6 +2545,7 @@
   bindBrief();
   loadDailyTip();
   loadTimetree();
+  loadNews();
   scheduleMidnight();
   loadStock();
   renderStock();
