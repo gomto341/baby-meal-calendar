@@ -411,19 +411,10 @@
 
   /* ── 재고 현황 (냉장고) ── */
   .stock{padding:0 2px}
-  .stock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 7px}
+  .stock-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 4px 9px}
   .stock-head b{font-family:"Jua",sans-serif;font-weight:400;font-size:13px;color:#8C6A5E;letter-spacing:-.2px}
+  .stock-head .sh-tot{font-family:"Jua",sans-serif;font-weight:400;font-size:11px;color:#B9907B;letter-spacing:-.1px;margin-left:2px}
   .stock-head .ssum{font-size:10.5px;color:#B5A69E;white-space:nowrap}
-  .stock-tot{display:flex;align-items:center;gap:5px;padding:0 4px 8px;flex-wrap:wrap}
-  .stock-tot .pill{
-    display:inline-flex;align-items:baseline;gap:2px;font-family:"Jua",sans-serif;
-    font-size:10.5px;letter-spacing:-.1px;border-radius:999px;padding:3px 8px;line-height:1.2;
-    border:1px solid transparent;
-  }
-  .stock-tot .pill b{font-weight:400;font-size:12px}
-  .stock-tot .pill.lunch{background:#FFF2E4;color:#B57C4D;border-color:#FBE1C9}
-  .stock-tot .pill.dinner{background:#EFF9F2;color:#5F8D69;border-color:#D8EFDF}
-  .stock-tot .pill.all{background:#F7F1EC;color:#8C6A5E;border-color:#EFE0D4;margin-left:auto}
 
   .fridge{
     position:relative;border:1.6px solid #F6E3D5;border-radius:22px;
@@ -452,8 +443,8 @@
 
   .grp{margin-bottom:6px}
   .grp:last-child{margin-bottom:0}
-  .grp-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-family:"Jua",sans-serif;font-size:9.5px;color:#BCACA2;letter-spacing:0;padding:0 3px 3px}
-  .grp-h .grp-c{font-size:9px;color:#C09B86;background:#FFF6EE;border:1px solid #F9E7D8;border-radius:999px;padding:1px 6px;line-height:1.15}
+  .grp-h{display:flex;align-items:baseline;gap:3px;font-family:"Jua",sans-serif;font-size:9.5px;color:#BCACA2;letter-spacing:0;padding:0 3px 3px}
+  .grp-h .grp-c{font-size:9.5px;color:#C09B86;letter-spacing:0}
   .grp-empty{font-size:10.5px;color:#C6B8B0;padding:2px 3px}
 
   .sitem{display:flex;align-items:center;gap:5px;padding:4px 3px;border-radius:8px;transition:opacity .15s}
@@ -759,10 +750,9 @@
   <section class="panel" id="panelStock" role="tabpanel" aria-labelledby="tabStock" hidden>
     <section class="stock" id="stock">
       <div class="stock-head">
-        <b>🧺 재고 현황</b>
+        <b>🧺 재고 현황<span class="sh-tot" id="stockTot" aria-live="polite"></span></b>
         <span class="ssum" id="stockSum"></span>
       </div>
-      <div class="stock-tot" id="stockTot" aria-live="polite"></div>
       <div class="fridge">
         <div class="comp freezer">
           <span class="comp-handle" aria-hidden="true"></span>
@@ -1732,7 +1722,7 @@
       if (!items.length) return;
       var grpQty = 0;
       items.forEach(function(it){ grpQty += it.qty; });
-      out += '<div class="grp"><div class="grp-h"><span>' + (kind === 'dinner' ? '국' : '덮밥소스') + '</span><span class="grp-c">' + grpQty + '개</span></div>';
+      out += '<div class="grp"><div class="grp-h"><span>' + (kind === 'dinner' ? '국' : '덮밥소스') + '</span><span class="grp-c">(' + grpQty + ')</span></div>';
       items.forEach(function(it){
         var key = stockKey(it);
         out += '<div class="sitem' + (it.qty <= 0 ? ' zero' : '') + '" data-key="' + esc(key) + '">' +
@@ -1764,11 +1754,7 @@
     if (sEl) sEl.textContent = '냉동 ' + ft + ' · 냉장 ' + ct;
     if (bEl) bEl.textContent = (ft + ct);
     var tEl = $b('stockTot');
-    if (tEl) {
-      tEl.innerHTML = '<span class="pill lunch">덮밥소스 <b>' + lunchT + '</b>개</span>' +
-        '<span class="pill dinner">국 <b>' + dinnerT + '</b>개</span>' +
-        '<span class="pill all">총 <b>' + (lunchT + dinnerT) + '</b>개</span>';
-    }
+    if (tEl) tEl.textContent = ' (덮밥소스 ' + lunchT + ' · 국 ' + dinnerT + ')';
   }
 
   function adjustStock(key, delta){
