@@ -793,7 +793,7 @@
 
   <div class="sheet-body">
     <div class="field lunch">
-      <div class="flabel"><b>☀️ 점심 (덮밥·카레)</b><button type="button" class="clr" data-clear="lunch">지우기</button></div>
+      <div class="flabel"><b>☀️ 점심 (덮밥소스)</b><button type="button" class="clr" data-clear="lunch">지우기</button></div>
       <input type="text" id="inLunch" placeholder="예: 소고기 마파두부 덮밥"
              autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
     </div>
@@ -805,7 +805,7 @@
 
     <div class="quick">
       <div class="qhead">
-        <b>빠른 선택 <span class="qhint" id="chipHint">(덮밥·카레 6종)</span></b>
+        <b>빠른 선택 <span class="qhint" id="chipHint">(덮밥소스 6종)</span></b>
         <div class="seg" id="seg">
           <button type="button" data-kind="lunch" class="on">☀️ 점심</button>
           <button type="button" data-kind="dinner">🌙 저녁</button>
@@ -1613,11 +1613,52 @@
     { loc: 'freezer', kind: 'dinner', menu: '한우 얼갈이 버섯국',    made: '2026-11-26', qty: 2 },
     { loc: 'freezer', kind: 'dinner', menu: '소고기 무국',           made: '2026-11-28', qty: 5 },
     { loc: 'freezer', kind: 'dinner', menu: '소고기 버섯 된장국',    made: '2026-12-01', qty: 3 },
-    { loc: 'chill',   kind: 'lunch',  menu: '소고기 마파두부 덮밥',  made: '2026-12-01', qty: 2 },
+    { loc: 'chill',   kind: 'lunch',  menu: '소고기 마파두부 덮밥',  made: '2026-12-01', qty: 1 },
     { loc: 'chill',   kind: 'dinner', menu: '소고기 버섯 된장국',    made: '2026-12-01', qty: 2 }
   ];
 
   var stock = [];
+
+  var STOCK_SYNC_KEY = 'babyMealCalendar.stockSyncedAt.v1';
+
+  function getSyncedAtMs(){
+    try { return Date.parse(localStorage.getItem(STOCK_SYNC_KEY) || '') || 0; } catch(e) { return 0; }
+  }
+
+  function markSynced(iso){
+    var t = iso ? (Date.parse(iso) || 0) : 0;
+    var v = t ? new Date(t).toISOString() : new Date().toISOString();
+    try { localStorage.setItem(STOCK_SYNC_KEY, v); } catch(e) {}
+  }
+
+  // stock.json 이 로컬보다 새로우면(마지막 수동 수정 이후 갱신됐으면) 그 내용으로 맞춘다.
+  function syncStockFromFile(){
+    if (!window.fetch) return;
+    fetch('./stock.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !Array.isArray(d.items) || !d.items.length) return;
+        var remoteAt = Date.parse(d.updated_at || '') || 0;
+        if (!remoteAt || remoteAt <= getSyncedAtMs()) return;
+        var clean = [];
+        d.items.forEach(function(it){
+          if (!it || !it.menu || !it.made) return;
+          clean.push({
+            loc: it.loc === 'chill' ? 'chill' : 'freezer',
+            kind: it.kind === 'dinner' ? 'dinner' : 'lunch',
+            menu: String(it.menu).slice(0, 40),
+            made: String(it.made).slice(0, 10),
+            qty: Math.max(0, Math.min(999, parseInt(it.qty, 10) || 0))
+          });
+        });
+        if (!clean.length) return;
+        stock = clean;
+        saveStock();
+        markSynced(d.updated_at);
+        renderStock();
+      })
+      .catch(function(){});
+  }
 
   function stockKey(it){ return it.loc + '|' + it.menu + '|' + it.made; }
 
@@ -1677,7 +1718,7 @@
     ['lunch', 'dinner'].forEach(function(kind){
       var items = stock.filter(function(it){ return it.loc === loc && it.kind === kind; });
       if (!items.length) return;
-      out += '<div class="grp"><div class="grp-h">' + (kind === 'dinner' ? '국' : '덮밥·카레') + '</div>';
+      out += '<div class="grp"><div class="grp-h">' + (kind === 'dinner' ? '국' : '덮밥소스') + '</div>';
       items.forEach(function(it){
         var key = stockKey(it);
         out += '<div class="sitem' + (it.qty <= 0 ? ' zero' : '') + '" data-key="' + esc(key) + '">' +
@@ -1713,6 +1754,7 @@
       if (stockKey(stock[i]) !== key) continue;
       stock[i].qty = Math.max(0, Math.min(999, stock[i].qty + delta));
       saveStock();
+      markSynced(null);
       renderStock();
       return;
     }
@@ -1785,7 +1827,7 @@
     return kind === 'dinner' ? DINNER_MENUS : LUNCH_MENUS;
   }
 
-  // 점심은 덮밥·카레, 저녁은 국 목록만 보여 준다.
+  // 점심은 덮밥소스, 저녁은 국 목록만 보여 준다.
   function buildChips(){
     var list = menusFor(state.kind);
     var html = [];
@@ -1794,7 +1836,7 @@
     });
     chipsEl.innerHTML = html.join('');
     if (chipHint) {
-      chipHint.textContent = state.kind === 'dinner' ? '(국 ' + DINNER_MENUS.length + '종)' : '(덮밥·카레 ' + LUNCH_MENUS.length + '종)';
+      chipHint.textContent = state.kind === 'dinner' ? '(국 ' + DINNER_MENUS.length + '종)' : '(덮밥소스 ' + LUNCH_MENUS.length + '종)';
     }
   }
 
@@ -2158,6 +2200,7 @@
   loadStock();
   renderStock();
   bindStock();
+  syncStockFromFile();
   bindTabs();
   setMealView('2w');
   setTab('cal');
