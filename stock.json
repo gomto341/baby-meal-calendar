@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03T17:53:10+09:00",
-  "note": "냉장고 재고 원본. updated_at이 이 기기의 마지막 수동 수정 시각보다 새로우면 index.html이 이 내용으로 자동 맞춘다. (2026-12-03 17:53 저녁으로 12/4용 한우 오트밀 덮밥·맑은 육개장 냉동실→냉장실 이동 반영)",
+  "updated_at": "2026-12-04T11:30:46+09:00",
+  "note": "냉장고 재고 원본. updated_at이 이 기기의 마지막 수동 수정 시각보다 새로우면 index.html이 이 내용으로 자동 맞춘다. (2026-12-04 11:30 점심으로 냉장실 한우 오트밀 덮밥 1→0 반영)",
   "items": [
     { "loc": "freezer", "kind": "lunch",  "menu": "한우 시금치 카레",     "made": "2026-11-07", "qty": 1 },
     { "loc": "freezer", "kind": "lunch",  "menu": "닭고기 버섯 덮밥",     "made": "2026-11-17", "qty": 1 },
@@ -13,7 +13,6 @@
     { "loc": "freezer", "kind": "dinner", "menu": "한우 얼갈이 버섯국",   "made": "2026-11-26", "qty": 2 },
     { "loc": "freezer", "kind": "dinner", "menu": "소고기 무국",          "made": "2026-11-28", "qty": 5 },
     { "loc": "freezer", "kind": "dinner", "menu": "소고기 버섯 된장국",   "made": "2026-12-01", "qty": 3 },
-    { "loc": "chill",   "kind": "lunch",  "menu": "한우 오트밀 덮밥",     "made": "2026-11-10", "qty": 1 },
     { "loc": "chill",   "kind": "dinner", "menu": "맑은 육개장",          "made": "2026-11-02", "qty": 1 }
   ]
 }
