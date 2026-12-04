@@ -1,17 +1,19 @@
 {
-  "updated_at": "2026-12-04T17:30:00+09:00",
-  "note": "냉장고 재고 원본. updated_at이 이 기기의 마지막 수동 수정 시각보다 새로우면 index.html이 이 내용으로 자동 맞춘다. (2026-12-04 17:30 저녁으로 냉장실 맑은 육개장 1→0 반영)",
+  "updated_at": "2026-12-04T18:30:00+09:00",
+  "note": "냉장고 재고 원본. updated_at이 이 기기의 마지막 수동 수정 시각보다 새로우면 index.html이 이 내용으로 자동 맞춘다. (2026-12-04 18:30 12/5 식단 새우 버섯 덮밥·소고기 무국 냉동실→냉장실 이동 반영)",
   "items": [
     { "loc": "freezer", "kind": "lunch",  "menu": "한우 시금치 카레",     "made": "2026-11-07", "qty": 1 },
     { "loc": "freezer", "kind": "lunch",  "menu": "닭고기 버섯 덮밥",     "made": "2026-11-17", "qty": 1 },
     { "loc": "freezer", "kind": "lunch",  "menu": "한우 숙주 덮밥",       "made": "2026-11-26", "qty": 1 },
-    { "loc": "freezer", "kind": "lunch",  "menu": "새우 버섯 덮밥",       "made": "2026-11-28", "qty": 5 },
+    { "loc": "freezer", "kind": "lunch",  "menu": "새우 버섯 덮밥",       "made": "2026-11-28", "qty": 4 },
     { "loc": "freezer", "kind": "lunch",  "menu": "소고기 마파두부 덮밥", "made": "2026-12-01", "qty": 4 },
     { "loc": "freezer", "kind": "dinner", "menu": "바지락 두부국",        "made": "2026-11-10", "qty": 1 },
     { "loc": "freezer", "kind": "dinner", "menu": "황태채 콩나물국",      "made": "2026-11-17", "qty": 1 },
     { "loc": "freezer", "kind": "dinner", "menu": "소고기 미역국",        "made": "2026-11-21", "qty": 2 },
     { "loc": "freezer", "kind": "dinner", "menu": "한우 얼갈이 버섯국",   "made": "2026-11-26", "qty": 2 },
-    { "loc": "freezer", "kind": "dinner", "menu": "소고기 무국",          "made": "2026-11-28", "qty": 5 },
-    { "loc": "freezer", "kind": "dinner", "menu": "소고기 버섯 된장국",   "made": "2026-12-01", "qty": 3 }
+    { "loc": "freezer", "kind": "dinner", "menu": "소고기 무국",          "made": "2026-11-28", "qty": 4 },
+    { "loc": "freezer", "kind": "dinner", "menu": "소고기 버섯 된장국",   "made": "2026-12-01", "qty": 3 },
+    { "loc": "chill",   "kind": "lunch",  "menu": "새우 버섯 덮밥",       "made": "2026-11-28", "qty": 1 },
+    { "loc": "chill",   "kind": "dinner", "menu": "소고기 무국",          "made": "2026-11-28", "qty": 1 }
   ]
 }
