@@ -2902,7 +2902,7 @@
   // (냉동실에 없는 행의 꺼낼예정 표시는 pruneTakeoutItems()가 정리한다.)
   var TAKEOUT_ITEM_SEED = [];
 
-  // 일주일 예정 식단(12/4~12/10). planned:true = 아직 꺼내지 않은 예정 → 달력에서 흐리게(50%).
+  // 예정 식단(12/4~12/13, 오늘부터 일주일 앞까지). planned:true = 아직 꺼내지 않은 예정 → 달력에서 흐리게(50%).
   // 실제로 꺼내 기록을 고치면 planned가 빠지고 진하게(100%) 표시된다.
   // 냉장고 재고(STOCK_JSON/STOCK_SEED)는 이 시드로 건드리지 않는다.
   var MEAL_PLAN_SEED = {
@@ -2910,9 +2910,12 @@
     '2026-12-05': { lunch: '새우 버섯 덮밥',        dinner: '외식',               planned: true },
     '2026-12-06': { lunch: '한우 시금치 카레',      dinner: '소고기 무국' },
     '2026-12-07': { lunch: '닭고기 버섯 덮밥',      dinner: '황태채 콩나물국',    planned: true },
-    '2026-12-08': { lunch: '새우 버섯 덮밥',        dinner: '소고기 미역국',      planned: true },
-    '2026-12-09': { lunch: '한우 숙주 덮밥',        dinner: '소고기 무국',        planned: true },
-    '2026-12-10': { lunch: '소고기 마파두부 덮밥',  dinner: '한우 얼갈이 버섯국', planned: true }
+    '2026-12-08': { lunch: '한우 야채 하이라이스',  dinner: '소고기 미역국',      planned: true },
+    '2026-12-09': { lunch: '한우 야채 하이라이스',  dinner: '소고기 무국',        planned: true },
+    '2026-12-10': { lunch: '한우 숙주 덮밥',        dinner: '한우 얼갈이 버섯국', planned: true },
+    '2026-12-11': { lunch: '새우 버섯 덮밥',        dinner: '바지락 두부국',      planned: true },
+    '2026-12-12': { lunch: '소고기 마파두부 덮밥',  dinner: '소고기 미역국',      planned: true },
+    '2026-12-13': { lunch: '새우 버섯 덮밥',        dinner: '한우 얼갈이 버섯국', planned: true }
   };
   var LUNCH_MENUS = [
     '한우 시금치 카레',
@@ -4381,8 +4384,8 @@
   /* ───── 재고 현황 (냉장고) ───── */
   var STOCK_KEY = 'babyMealCalendar.stock.v1';
 
-  /* ── stock.json (내장: updated_at 2026-12-05 22:00, 네트워크 없이 바로 렌더) ── */
-  var STOCK_JSON = {"updated_at":"2026-12-05T22:00:00+09:00","note":"냉장고 재고 원본. updated_at이 이 기기의 마지막 수동 수정 시각보다 새로우면 index.html이 이 내용으로 자동 맞춘다. (2026-12-05 22:00 12/6 식단분 — 11/7 한우 시금치 카레 냉동실→냉장실 이동, 12/6 저녁 소고기 무국은 냉장실에 이미 있음)","items":[{"loc":"freezer","kind":"lunch","menu":"닭고기 버섯 덮밥","made":"2026-11-17","qty":1},{"loc":"freezer","kind":"lunch","menu":"한우 숙주 덮밥","made":"2026-11-26","qty":1},{"loc":"freezer","kind":"lunch","menu":"새우 버섯 덮밥","made":"2026-11-28","qty":4},{"loc":"freezer","kind":"lunch","menu":"소고기 마파두부 덮밥","made":"2026-12-01","qty":4},{"loc":"freezer","kind":"dinner","menu":"바지락 두부국","made":"2026-11-10","qty":1},{"loc":"freezer","kind":"dinner","menu":"황태채 콩나물국","made":"2026-11-17","qty":1},{"loc":"freezer","kind":"dinner","menu":"소고기 미역국","made":"2026-11-21","qty":2},{"loc":"freezer","kind":"dinner","menu":"한우 얼갈이 버섯국","made":"2026-11-26","qty":2},{"loc":"freezer","kind":"dinner","menu":"소고기 무국","made":"2026-11-28","qty":4},{"loc":"freezer","kind":"dinner","menu":"소고기 버섯 된장국","made":"2026-12-01","qty":3},{"loc":"chill","kind":"dinner","menu":"소고기 무국","made":"2026-11-28","qty":1},{"loc":"chill","kind":"lunch","menu":"한우 시금치 카레","made":"2026-11-07","qty":1}]};
+  /* ── stock.json (내장: updated_at 2026-12-06 00:30, 네트워크 없이 바로 렌더) ── */
+  var STOCK_JSON = {"updated_at":"2026-12-06T00:30:00+09:00","note":"냉장고 재고 원본. updated_at이 이 기기의 마지막 수동 수정 시각보다 새로우면 index.html이 이 내용으로 자동 맞춘다. (2026-12-06 00:30 — 12/7 도착 예정 한우 야채 하이라이스 2개 냉장실 반영[12/8·12/9 점심]. 냉동 23 · 냉장 4 · 총 27)","items":[{"loc":"freezer","kind":"lunch","menu":"닭고기 버섯 덮밥","made":"2026-11-17","qty":1},{"loc":"freezer","kind":"lunch","menu":"한우 숙주 덮밥","made":"2026-11-26","qty":1},{"loc":"freezer","kind":"lunch","menu":"새우 버섯 덮밥","made":"2026-11-28","qty":4},{"loc":"freezer","kind":"lunch","menu":"소고기 마파두부 덮밥","made":"2026-12-01","qty":4},{"loc":"freezer","kind":"dinner","menu":"바지락 두부국","made":"2026-11-10","qty":1},{"loc":"freezer","kind":"dinner","menu":"황태채 콩나물국","made":"2026-11-17","qty":1},{"loc":"freezer","kind":"dinner","menu":"소고기 미역국","made":"2026-11-21","qty":2},{"loc":"freezer","kind":"dinner","menu":"한우 얼갈이 버섯국","made":"2026-11-26","qty":2},{"loc":"freezer","kind":"dinner","menu":"소고기 무국","made":"2026-11-28","qty":4},{"loc":"freezer","kind":"dinner","menu":"소고기 버섯 된장국","made":"2026-12-01","qty":3},{"loc":"chill","kind":"dinner","menu":"소고기 무국","made":"2026-11-28","qty":1},{"loc":"chill","kind":"lunch","menu":"한우 시금치 카레","made":"2026-11-07","qty":1},{"loc":"chill","kind":"lunch","menu":"한우 야채 하이라이스","made":"2026-12-07","qty":2}]};
 
   var STOCK_SEED = [
     { loc: 'freezer', kind: 'lunch', menu: '닭고기 버섯 덮밥', made: '2026-11-17', qty: 1 },
@@ -4396,7 +4399,8 @@
     { loc: 'freezer', kind: 'dinner', menu: '소고기 무국', made: '2026-11-28', qty: 4 },
     { loc: 'freezer', kind: 'dinner', menu: '소고기 버섯 된장국', made: '2026-12-01', qty: 3 },
     { loc: 'chill',   kind: 'dinner', menu: '소고기 무국', made: '2026-11-28', qty: 1 },
-    { loc: 'chill',   kind: 'lunch', menu: '한우 시금치 카레', made: '2026-11-07', qty: 1 }
+    { loc: 'chill',   kind: 'lunch', menu: '한우 시금치 카레', made: '2026-11-07', qty: 1 },
+    { loc: 'chill',   kind: 'lunch', menu: '한우 야채 하이라이스', made: '2026-12-07', qty: 2 }
   ];
 
   var stock = [];
