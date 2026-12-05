@@ -1146,29 +1146,39 @@
   }
   /* ── 😋 아기 입맛 노트 (읽기 전용 · 귀니가 톡 듣고 업데이트) ── */
   .tastenote{
-    margin-top:10px;padding:10px 11px 11px;border-radius:18px;
+    margin-top:10px;border-radius:18px;overflow:hidden;
     background:linear-gradient(180deg,#FFFFFF,#FFFAF6);
     border:1.4px solid #FBE7D9;
     box-shadow:0 4px 14px -8px rgba(210,164,140,.5),inset 0 1px 0 #fff;
   }
-  .tn-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 2px 8px}
-  .tn-head b{
-    display:flex;align-items:center;gap:4px;
+  .tn-toggle{
+    display:flex;align-items:center;gap:6px;width:100%;
+    margin:0;padding:11px 12px;border:0;background:none;font:inherit;color:inherit;
+    text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;
+  }
+  .tn-toggle b{
+    display:flex;align-items:center;gap:4px;min-width:0;
     font-family:"Jua",sans-serif;font-weight:400;font-size:15px;color:#8C6A5E;letter-spacing:-.2px;
   }
-  .tn-head b .tn-ic{font-size:14.5px;line-height:1}
-  .tn-head .tn-sub{font-size:11px;color:#C0AFA4;letter-spacing:-.2px;white-space:nowrap}
+  .tn-toggle b .tn-ic{font-size:14.5px;line-height:1}
+  .tn-meta{margin-left:auto;display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  .tn-total{
+    font-family:"Jua",sans-serif;font-size:10.5px;color:#B9A79C;
+    background:#fff;border:1px solid #F2E7DD;border-radius:999px;padding:1px 7px;line-height:1.35;
+  }
+  .tn-arrow{font-size:9.5px;color:#CBAD9C;line-height:1;transition:transform .2s ease}
+  .tastenote.open .tn-arrow{transform:rotate(180deg)}
+  .tn-body{padding:0 11px 11px}
+  .tn-sub{display:block;font-size:11px;color:#C0AFA4;letter-spacing:-.2px;padding:0 2px 7px}
   .tn-group{border-radius:14px;padding:7px 9px 8px}
   .tn-group + .tn-group{margin-top:7px}
   .tn-group.good{background:linear-gradient(180deg,#F3FBF4,#FAFFFB);border:1.2px solid #DCEFE0}
   .tn-group.meh{background:linear-gradient(180deg,#FFFAEA,#FFFDF6);border:1.2px dashed #F2E1B4}
-  .tn-group.make{background:linear-gradient(180deg,#FFF8F0,#FFFCF8);border:1.2px solid #F3DFCC}
   .tn-gh{display:flex;align-items:center;gap:5px;padding:0 1px 5px}
   .tn-gh .tn-di{font-size:12px;line-height:1}
   .tn-gh b{font-family:"Jua",sans-serif;font-weight:400;font-size:12.5px;letter-spacing:-.2px}
   .tn-group.good .tn-gh b{color:#5C8A63}
   .tn-group.meh .tn-gh b{color:#A5832F}
-  .tn-group.make .tn-gh b{color:#A9744F}
   .tn-gh .tn-cnt{
     margin-left:auto;font-family:"Jua",sans-serif;font-size:10.5px;color:#B9A79C;
     background:#fff;border:1px solid #F2E7DD;border-radius:999px;padding:1px 6px;line-height:1.3;
@@ -1181,7 +1191,6 @@
     background:#EDF7EF;border-radius:6px;padding:1.5px 5px;line-height:1.3;
   }
   .tn-group.meh .tn-date{background:#FFF5DF;color:#B09045}
-  .tn-group.make .tn-date{background:#FFF1E3;color:#B07A4E}
   .tn-dish{
     flex:0 1 auto;min-width:0;
     font-family:"Jua",sans-serif;font-weight:400;font-size:13.5px;color:#4E3B33;
@@ -1193,9 +1202,51 @@
     background:#fff;border:1px solid #F1E5DB;border-radius:999px;padding:1.5px 7px;line-height:1.35;
   }
   @media (max-width:360px){
-    .tn-head .tn-sub{display:none}
+    .tn-sub{display:none}
     .tn-dish{font-size:13px}
     .tn-memo{font-size:10.5px}
+  }
+  /* ── ⏳ 소진일 확인 (직접 만든 반찬 소진 기한) ── */
+  .expirynote{
+    margin-top:10px;padding:10px 11px 11px;border-radius:18px;
+    background:linear-gradient(180deg,#FFF5EA,#FFFCF7 78%);
+    border:1.4px solid #F6DFC5;
+    box-shadow:0 4px 14px -8px rgba(206,158,120,.5),inset 0 1px 0 #fff;
+  }
+  .ex-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 2px 8px}
+  .ex-head b{
+    display:flex;align-items:center;gap:4px;
+    font-family:"Jua",sans-serif;font-weight:400;font-size:15px;color:#9C6A45;letter-spacing:-.2px;
+  }
+  .ex-head b .ex-ic{font-size:14px;line-height:1}
+  .ex-head .ex-sub{font-size:11px;color:#C9AE96;letter-spacing:-.2px;white-space:nowrap}
+  .ex-list{list-style:none;margin:0;padding:0}
+  .ex-item{
+    background:#fff;border:1.2px solid #F8E7D4;border-radius:14px;padding:7px 9px 8px;
+    box-shadow:0 2px 8px -6px rgba(190,140,105,.55);
+  }
+  .ex-item + .ex-item{margin-top:7px}
+  .ex-row{display:flex;align-items:center;gap:6px;min-width:0}
+  .ex-date{
+    flex:0 0 auto;font-family:"Jua",sans-serif;font-size:10.5px;color:#A9744F;
+    background:#FFF1E3;border-radius:6px;padding:1.5px 5px;line-height:1.3;
+  }
+  .ex-dish{
+    flex:0 1 auto;min-width:0;
+    font-family:"Jua",sans-serif;font-weight:400;font-size:13.5px;color:#4E3B33;
+    letter-spacing:-.3px;line-height:1.35;word-break:keep-all;
+  }
+  .ex-dday{
+    flex:0 0 auto;margin-left:auto;font-family:"Jua",sans-serif;font-size:10.5px;
+    color:#B47A4E;background:#FDEEDF;border:1px solid #F6DFC7;border-radius:999px;
+    padding:1px 7px;line-height:1.3;letter-spacing:.1px;
+  }
+  .ex-dday.soon{color:#C1523C;background:#FFE6DD;border-color:#F8CFC2}
+  .ex-dday.over{color:#9A8A80;background:#F1ECE8;border-color:#E5DCD5}
+  .ex-memo{font-size:11.5px;color:#8C7A6E;letter-spacing:-.2px;line-height:1.35;padding:4px 1px 0}
+  @media (max-width:360px){
+    .ex-head .ex-sub{display:none}
+    .ex-memo{font-size:11px}
   }
 
   /* ── 🐥 언어기록 (언어 기록) ── */
@@ -1971,48 +2022,99 @@
         <div class="grid month" id="gridM"></div>
       </div>
 
-      <!-- 😋 아기 입맛 노트 (읽기 전용 · 귀니가 톡 듣고 업데이트) -->
+      <!-- ⏳ 소진일 확인 (직접 만든 반찬 · 소진 기한 · D-day) -->
+      <section class="expirynote" id="expiryNote" aria-labelledby="exTitle">
+        <div class="ex-head">
+          <b id="exTitle"><span class="ex-ic" aria-hidden="true">⏳</span>소진일 확인</b>
+          <span class="ex-sub">직접 만든 반찬</span>
+        </div>
+        <ul class="ex-list">
+          <li class="ex-item">
+            <div class="ex-row">
+              <span class="ex-date">12/5</span>
+              <span class="ex-dish">아기 김치</span>
+              <span class="ex-dday" data-exp="2027-01-05">D-30</span>
+            </div>
+            <div class="ex-memo">만든 날로부터 한 달 이내 소진 (~1/5)</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 😋 아기 입맛 노트 (읽기 전용 · 귀니가 톡 듣고 업데이트 · 기본은 접힌 상태) -->
       <section class="tastenote" id="tasteNote" aria-labelledby="tnTitle">
-        <div class="tn-head">
+        <button type="button" class="tn-toggle" id="tnToggle" aria-expanded="false" aria-controls="tnBody">
           <b id="tnTitle"><span class="tn-ic" aria-hidden="true">😋</span>아기 입맛 노트</b>
+          <span class="tn-meta"><span class="tn-total" id="tnTotal">3건</span><span class="tn-arrow" aria-hidden="true">▼</span></span>
+        </button>
+        <div class="tn-body" id="tnBody" hidden>
           <span class="tn-sub">귀니가 들은 대로 적어둬요</span>
-        </div>
-        <div class="tn-group good">
-          <div class="tn-gh"><span class="tn-di" aria-hidden="true">💚</span><b>잘 먹어요</b><span class="tn-cnt">2</span></div>
-          <ul class="tn-list">
-            <li class="tn-item">
-              <span class="tn-date">12/2</span>
-              <span class="tn-dish">소고기 마파두부 덮밥 <em>+ 굴소스</em></span>
-              <span class="tn-memo">점심 완밥!</span>
-            </li>
-            <li class="tn-item">
-              <span class="tn-date">12/2</span>
-              <span class="tn-dish">시금치나물</span>
-              <span class="tn-memo">저녁에 엄청 좋아함</span>
-            </li>
-          </ul>
-        </div>
-        <div class="tn-group meh">
-          <div class="tn-gh"><span class="tn-di" aria-hidden="true">💛</span><b>별로였어요</b><span class="tn-cnt">1</span></div>
-          <ul class="tn-list">
-            <li class="tn-item">
-              <span class="tn-date">12/2</span>
-              <span class="tn-dish">물만두</span>
-              <span class="tn-memo">계속 뱉음</span>
-            </li>
-          </ul>
-        </div>
-        <div class="tn-group make">
-          <div class="tn-gh"><span class="tn-di" aria-hidden="true">🧺</span><b>직접 만든 반찬</b><span class="tn-cnt">1</span></div>
-          <ul class="tn-list">
-            <li class="tn-item">
-              <span class="tn-date">12/5</span>
-              <span class="tn-dish">아기 김치</span>
-              <span class="tn-memo">직접 담음 · 이진이 맛보기 전</span>
-            </li>
-          </ul>
+          <div class="tn-group good">
+            <div class="tn-gh"><span class="tn-di" aria-hidden="true">💚</span><b>잘 먹어요</b><span class="tn-cnt">2</span></div>
+            <ul class="tn-list">
+              <li class="tn-item">
+                <span class="tn-date">12/2</span>
+                <span class="tn-dish">소고기 마파두부 덮밥 <em>+ 굴소스</em></span>
+                <span class="tn-memo">점심 완밥!</span>
+              </li>
+              <li class="tn-item">
+                <span class="tn-date">12/2</span>
+                <span class="tn-dish">시금치나물</span>
+                <span class="tn-memo">저녁에 엄청 좋아함</span>
+              </li>
+            </ul>
+          </div>
+          <div class="tn-group meh">
+            <div class="tn-gh"><span class="tn-di" aria-hidden="true">💛</span><b>별로였어요</b><span class="tn-cnt">1</span></div>
+            <ul class="tn-list">
+              <li class="tn-item">
+                <span class="tn-date">12/2</span>
+                <span class="tn-dish">물만두</span>
+                <span class="tn-memo">계속 뱉음</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
+
+      <script>
+      (function(){
+        /* ⏳ 소진일 확인: 목표일까지 남은 일수(Asia/Seoul 오늘 기준)를 배지에 그린다 */
+        try{
+          var s = new Date(Date.now() + 9 * 3600 * 1000);
+          var today = Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), s.getUTCDate());
+          var badges = document.querySelectorAll('#expiryNote .ex-dday');
+          for (var i = 0; i < badges.length; i++){
+            var el = badges[i], p = (el.getAttribute('data-exp') || '').split('-');
+            if (p.length !== 3) continue;
+            var exp = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+            var diff = Math.round((exp - today) / 86400000);
+            el.textContent = diff > 0 ? 'D-' + diff : (diff === 0 ? 'D-day' : 'D+' + (-diff));
+            el.className = 'ex-dday' + (diff < 0 ? ' over' : (diff <= 3 ? ' soon' : ''));
+          }
+        }catch(e){}
+
+        /* 😋 아기 입맛 노트 접기/펼치기 (기본: 접힘) */
+        try{
+          var box = document.getElementById('tasteNote'),
+              btn = document.getElementById('tnToggle'),
+              body = document.getElementById('tnBody'),
+              tot = document.getElementById('tnTotal');
+          if (box && btn && body){
+            if (tot){
+              var n = 0, cnts = body.querySelectorAll('.tn-cnt');
+              for (var j = 0; j < cnts.length; j++) n += parseInt(cnts[j].textContent, 10) || 0;
+              tot.textContent = n + '건';
+            }
+            btn.addEventListener('click', function(){
+              var open = btn.getAttribute('aria-expanded') === 'true';
+              btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+              body.hidden = open;
+              box.classList.toggle('open', !open);
+            });
+          }
+        }catch(e){}
+      })();
+      </script>
     </div>
 
     <!-- 🧺 냉장고 재고 (식단 탭 안 · '🧊 냉장고' 보기에서만 노출) -->
